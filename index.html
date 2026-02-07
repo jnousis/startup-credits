@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startup Credits - Every Startup Perk Program in One Place</title>
+  <meta name="description" content="A curated list of 41 startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Save over $1.5M in credits for your startup.">
+  <meta property="og:title" content="Startup Credits - Every Startup Perk Program in One Place">
+  <meta property="og:description" content="41 startup perk programs across 8 categories. Cloud credits, AI tools, developer platforms, and more.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x1f680;</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="site-title" id="site-title">Startup Credits</h1>
+        <p class="site-subtitle" id="site-subtitle">Every startup perk program in one place. Over <strong>$1.5M+</strong> in potential credits across <strong>41 programs</strong>.</p>
+      </div>
+      <div class="print-meta" id="print-meta">startupcredits.dev &middot; Updated February 2026</div>
+    </div>
+  </header>
+
+  <!-- TOOLBAR -->
+  <section class="toolbar no-print">
+    <div class="container">
+      <div class="toolbar-row">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="search-input" placeholder="Search programs..." aria-label="Search startup perk programs">
+        </div>
+        <div class="toolbar-actions">
+          <button id="lang-toggle" class="btn-lang" aria-label="Switch language">
+            <span class="lang-flag" data-lang="en">🇬🇧</span>
+            <span class="lang-flag" data-lang="el">🇬🇷</span>
+          </button>
+          <button id="download-pdf" class="btn-download" aria-label="Download as PDF">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="download-text">Download PDF</span>
+          </button>
+          <span id="results-count" class="results-count" aria-live="polite">41 programs</span>
+        </div>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-category="all" id="filter-all">All</button>
+        <div id="filter-buttons" class="filter-buttons"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div id="perks-container" class="container perks-container"></div>
+    <div id="empty-state" class="empty-state hidden">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      <p id="empty-text">No programs match your search.</p>
+      <button id="clear-search" class="btn-clear">Clear filters</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-updated" id="footer-updated">Last updated: February 2026</p>
+      <p class="footer-source no-print" id="footer-source">Data sourced from official program pages. Always verify eligibility directly with each provider.</p>
+      <p class="footer-print print-only" id="footer-print">Visit the website for direct application links and the latest updates.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
