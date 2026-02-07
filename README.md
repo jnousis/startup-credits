@@ -188,6 +188,36 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 
 ---
 
+## Contributing
+
+Contributions are welcome and encouraged! Whether you want to add a missing program, fix outdated information, improve translations, or add a new language, we'd love your help.
+
+### How to contribute
+
+1. **Fork** this repository
+2. **Create a branch** for your change (`git checkout -b add-new-program`)
+3. **Make your changes** (see the guides below for common tasks)
+4. **Test locally** by opening `index.html` in your browser or running `python3 -m http.server 8000`
+5. **Commit** your changes with a clear message
+6. **Open a Pull Request** against `main` with a short description of what you changed and why
+
+### What we're looking for
+
+- **New programs** - Know a startup perk program we're missing? Add it!
+- **Updated information** - Credit amounts, eligibility requirements, or URLs that have changed
+- **New languages** - Translations beyond English, German, and Greek
+- **Bug fixes** - Layout issues, broken links, accessibility improvements
+- **Documentation** - Typos, clearer instructions, better examples
+
+### Guidelines
+
+- Keep the vanilla JS approach (no frameworks, no build tools, no npm packages)
+- Test that your changes work in the browser before submitting
+- If adding a program, include translations for all supported languages (German and Greek). Machine translations are fine as a starting point; they can be refined in review
+- One program per commit makes reviews easier, but batching related changes is also fine
+
+---
+
 ## Adding or Updating Programs
 
 ### Add a new perk
@@ -211,13 +241,13 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 2. **Add translations to `js/i18n.js`** - Add entries to `PERKS_I18N.de` and `PERKS_I18N.el`:
    ```javascript
    // German
-   73: {
+   80: {
      value: 'Bis zu $X.XXX',
      description: 'Beschreibung auf Deutsch.',
      requirements: 'Berechtigungsanforderungen.'
    }
    // Greek
-   73: {
+   80: {
      value: 'Έως $X.XXX',
      description: 'Περιγραφή στα ελληνικά.',
      requirements: 'Απαιτήσεις επιλεξιμότητας.'
@@ -255,4 +285,8 @@ The site uses modern CSS features (custom properties, grid, backdrop-filter, `ga
 
 ## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE).
+
+You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of this software. Attribution is appreciated but not required.
+
+In short: do whatever you want with it. If you build something cool on top of it, we'd love to hear about it!
