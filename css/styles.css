@@ -35,6 +35,7 @@
   --cat-database: #27ae60;
   --cat-communication: #3498db;
   --cat-design: #e74c3c;
+  --cat-financial: #2c3e50;
   --cat-other: #6e6e73;
 }
 
@@ -338,6 +339,7 @@ a:hover {
 .category-heading[data-cat="database"] { border-bottom-color: var(--cat-database); }
 .category-heading[data-cat="communication"] { border-bottom-color: var(--cat-communication); }
 .category-heading[data-cat="design"] { border-bottom-color: var(--cat-design); }
+.category-heading[data-cat="financial"] { border-bottom-color: var(--cat-financial); }
 .category-heading[data-cat="other"] { border-bottom-color: var(--cat-other); }
 
 /* Card grid */
@@ -491,6 +493,54 @@ a:hover {
 .footer-source {
   font-size: 0.75rem;
   color: var(--color-text-muted);
+}
+
+.footer-copyright {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-md);
+}
+
+.footer-copyright strong {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.footer-copyright a {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.footer-copyright a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.footer-contribute {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.footer-contribute a {
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.footer-contribute a:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.github-icon {
+  vertical-align: middle;
 }
 
 /* === RESPONSIVE === */

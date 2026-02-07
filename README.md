@@ -1,6 +1,6 @@
 # Startup Credits
 
-> Every startup perk program in one place. Over **$1.5M+** in potential credits across **41 programs**.
+> Every startup perk program in one place. Over **$1.5M+** in potential credits across **71 programs**.
 
 A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English or Greek, or download a print-optimized PDF.
 
@@ -8,9 +8,9 @@ A static, single-page reference site that curates startup credit and perk progra
 
 ## Features
 
-- **41 programs across 8 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, and Other Services
+- **71 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
 - **Real-time search** - Debounced (200ms) full-text search across program names, companies, descriptions, and values
-- **Category filtering** - Filter by any of the 8 categories with pill-style toggle buttons
+- **Category filtering** - Filter by any of the 9 categories with pill-style toggle buttons
 - **Bilingual support (EN/GR)** - Full English and Greek translations with flag-based language toggle and `localStorage` persistence
 - **PDF download** - Print-optimized output via `window.print()` producing vector-quality, selectable-text PDFs on A4 paper
 - **Eligibility requirements** - Each program card shows specific eligibility criteria (funding stage, company age, employee count, etc.)
@@ -30,7 +30,7 @@ startup-credits/
 │   └── print.css       # Print-only styles (A4, 3-column compact grid)
 ├── js/
 │   ├── i18n.js         # Internationalization module (EN + GR translations)
-│   ├── data.js         # All 41 perks as JS constants (CATEGORIES + PERKS)
+│   ├── data.js         # All 71 perks as JS constants (CATEGORIES + PERKS)
 │   └── app.js          # Rendering, filtering, search, PDF, language toggle
 └── README.md
 ```
@@ -52,9 +52,9 @@ No frameworks, no bundlers, no transpilers. The site is a single HTML page with 
 
 Two exported constants:
 
-- `CATEGORIES` - Array of 8 category objects with `id`, `name`, and `icon` fields
-- `PERKS` - Array of 41 perk objects, each containing:
-  - `id` - Unique numeric identifier (1-41)
+- `CATEGORIES` - Array of 9 category objects with `id`, `name`, and `icon` fields
+- `PERKS` - Array of 71 perk objects, each containing:
+  - `id` - Unique numeric identifier (1-72)
   - `company` - Company name (e.g., "Google Cloud")
   - `program` - Program name (e.g., "Google for Startups Cloud Program")
   - `value` - Credit value as a human-readable string (e.g., "Up to $350,000")
@@ -73,7 +73,7 @@ A self-contained IIFE exposing the global `I18N` object with:
 - `categoryName(catId)` - Returns translated category name
 - `perkField(perkId, field)` - Returns translated perk field (`value`, `description`, `requirements`) for non-English languages; returns `null` for English (falling back to canonical `data.js` values)
 
-The English data in `data.js` serves as the canonical source. Greek translations for all 41 programs are stored in the `PERKS_I18N.el` map inside `i18n.js`.
+The English data in `data.js` serves as the canonical source. Greek translations for all 71 programs are stored in the `PERKS_I18N.el` map inside `i18n.js`.
 
 ### Application logic (`app.js`)
 
@@ -83,7 +83,7 @@ An IIFE that handles:
 - **Language toggle** - Switches between EN/GR, re-renders all content, updates flag opacity states
 - **Category filtering** - Event-delegated click handlers on filter buttons with `aria-pressed` states
 - **Debounced search** - 200ms debounce on the search input; searches against the current language's translated fields
-- **PDF download** - Temporarily resets filters to show all 41 perks, triggers `window.print()`, then restores previous filter state
+- **PDF download** - Temporarily resets filters to show all 71 perks, triggers `window.print()`, then restores previous filter state
 - **Empty state** - Shows a "no results" message with a clear-filters button when search/filter yields zero results
 
 ### Screen styles (`styles.css`)
@@ -100,7 +100,7 @@ Built with CSS custom properties (design tokens) for:
 Loaded via `<link rel="stylesheet" href="css/print.css" media="print">` so it only applies during printing:
 
 - **A4 page setup** with 1.2cm margins
-- **3-column grid** fitting ~24 cards per page (all 41 perks in ~2 pages)
+- **3-column grid** fitting ~24 cards per page (all 71 perks in ~3 pages)
 - **Compact card layout** with 6-9.5pt fonts
 - **Hidden interactive elements** (toolbar, search, apply buttons, filter chips)
 - **Shown print-only elements** (site URL, print footer)
@@ -113,42 +113,46 @@ Loaded via `<link rel="stylesheet" href="css/print.css" media="print">` so it on
 
 | Category | Programs | Color |
 |----------|----------|-------|
-| Cloud Infrastructure | 7 | `#0071e3` |
-| AI & Machine Learning | 4 | `#9b59b6` |
-| Analytics & Monitoring | 6 | `#e67e22` |
-| Developer Tools | 8 | `#1abc9c` |
-| Database Services | 4 | `#27ae60` |
-| Communication & Support | 4 | `#3498db` |
+| Cloud Infrastructure | 13 | `#0071e3` |
+| AI & Machine Learning | 9 | `#9b59b6` |
+| Analytics & Monitoring | 8 | `#e67e22` |
+| Developer Tools | 13 | `#1abc9c` |
+| Database Services | 11 | `#27ae60` |
+| Communication & Support | 7 | `#3498db` |
 | Design & Collaboration | 1 | `#e74c3c` |
-| Other Services | 7 | `#6e6e73` |
+| Financial & Legal | 4 | `#2c3e50` |
+| Other Services | 5 | `#6e6e73` |
 
 ---
 
 ## Programs Included
 
 ### Cloud Infrastructure
-Google Cloud, Cloudflare, Microsoft Azure, AWS, DigitalOcean, OVHcloud, Vercel
+Google Cloud, Cloudflare, Microsoft Azure, IBM, Alibaba Cloud, Akamai, AWS, DigitalOcean, OVHcloud, Tencent Cloud, Scaleway, Oracle, Vercel
 
 ### AI & Machine Learning
-Anthropic, Perplexity, ElevenLabs, OpenAI
+Anthropic, Perplexity, ElevenLabs, OpenAI, NVIDIA, Cohere, RunPod, CoreWeave, AWS Generative AI Accelerator
 
 ### Analytics & Monitoring
-Mixpanel, PostHog, Twilio Segment, Amplitude, Datadog, Sentry
+Datadog, Amplitude, Mixpanel, PostHog, Twilio Segment, Sentry, Grafana Labs, Statsig
 
 ### Developer Tools
-Retool, Algolia, Notion, Miro, Figma, GitHub, Linear, Atlassian
+Retool, GitHub, Algolia, Notion, Miro, Figma, JetBrains, Okta, Linear, Atlassian, GitLab, Graphite, Temporal
 
 ### Database Services
-MongoDB, Couchbase, Supabase, PlanetScale
+MongoDB, Couchbase, Supabase, PlanetScale, Snowflake, Neon, Aiven, Redis, Pinecone, CockroachDB, Confluent
 
 ### Communication & Support
-Twilio, Intercom, HubSpot, Zendesk
+Twilio, SendGrid, Intercom, HubSpot, Slack, Zendesk, Pipedrive
 
 ### Design & Collaboration
 Canva
 
+### Financial & Legal
+Carta, Stripe Atlas, Brex, Ramp
+
 ### Other Services
-Freshworks, Stripe Atlas, Dropbox, Zoho, Brex, Ramp, Gusto
+Freshworks, Dropbox, Zoho, Sanity, Mux
 
 ---
 
@@ -188,7 +192,7 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 1. **Add to `js/data.js`** - Append a new object to the `PERKS` array:
    ```javascript
    {
-     id: 42,
+     id: 73,
      company: 'Company Name',
      program: 'Program Name',
      value: 'Up to $X,XXX',
@@ -202,7 +206,7 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 
 2. **Add Greek translation to `js/i18n.js`** - Add an entry to `PERKS_I18N.el`:
    ```javascript
-   42: {
+   56: {
      value: 'Έως $X.XXX',
      description: 'Περιγραφή στα ελληνικά.',
      requirements: 'Απαιτήσεις επιλεξιμότητας.'
@@ -222,7 +226,7 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 
 1. Add a new key to `UI` in `i18n.js` (e.g., `de: { ... }`)
 2. Add a new key to `CATEGORIES_I18N` (e.g., `de: { ... }`)
-3. Add a new key to `PERKS_I18N` with all 41 perk translations
+3. Add a new key to `PERKS_I18N` with all perk translations
 4. Add a new flag `<span>` to the `#lang-toggle` button in `index.html`
 5. Update the toggle logic in `app.js` to cycle through all languages
 

@@ -6,6 +6,7 @@ const CATEGORIES = [
   { id: 'database', name: 'Database Services', icon: 'database' },
   { id: 'communication', name: 'Communication & Support', icon: 'message' },
   { id: 'design', name: 'Design & Collaboration', icon: 'palette' },
+  { id: 'financial', name: 'Financial & Legal', icon: 'briefcase' },
   { id: 'other', name: 'Other Services', icon: 'grid' }
 ];
 
@@ -46,6 +47,39 @@ const PERKS = [
   },
   {
     id: 4,
+    company: 'IBM',
+    program: 'IBM for Startups',
+    value: 'Up to $120,000',
+    valueSortable: 120000,
+    description: 'Cloud credits for 130+ IBM Cloud services with access to Watson AI APIs and technical support.',
+    requirements: 'Early-stage, privately held. Building on IBM Cloud.',
+    category: 'cloud',
+    applyUrl: 'https://www.ibm.com/products/cloud-startup-program'
+  },
+  {
+    id: 5,
+    company: 'Alibaba',
+    program: 'Alibaba Cloud Startup Catalyst',
+    value: 'Up to $120,000',
+    valueSortable: 120000,
+    description: 'Tiered cloud credits ($1K Launcher, $20K Gold, up to $100K Diamond) for compute, storage, AI, and more.',
+    requirements: 'Must submit cloud usage proposal. Lifetime credits capped at $120K.',
+    category: 'cloud',
+    applyUrl: 'https://www.alibabacloud.com/startup'
+  },
+  {
+    id: 6,
+    company: 'Akamai',
+    program: 'Akamai Rise Startup Program',
+    value: 'Up to $120,000',
+    valueSortable: 120000,
+    description: 'Cloud credits for Linode VMs, GPUs, storage with architecture guidance. Continued discounts in years 2\u20133.',
+    requirements: 'Up to Series B. New to Akamai. Simple online application.',
+    category: 'cloud',
+    applyUrl: 'https://www.linode.com/start-ups/rise/'
+  },
+  {
+    id: 7,
     company: 'AWS',
     program: 'AWS Activate',
     value: 'Up to $100,000',
@@ -56,7 +90,7 @@ const PERKS = [
     applyUrl: 'https://aws.amazon.com/activate/'
   },
   {
-    id: 5,
+    id: 8,
     company: 'DigitalOcean',
     program: 'DigitalOcean Hatch',
     value: 'Up to $100,000',
@@ -67,7 +101,7 @@ const PERKS = [
     applyUrl: 'https://www.digitalocean.com/hatch'
   },
   {
-    id: 6,
+    id: 9,
     company: 'OVHcloud',
     program: 'OVHcloud Startup Program',
     value: 'Up to \u20AC100,000',
@@ -78,7 +112,40 @@ const PERKS = [
     applyUrl: 'https://startup.ovhcloud.com/en/'
   },
   {
-    id: 7,
+    id: 10,
+    company: 'Tencent',
+    program: 'Tencent Cloud Startup Program',
+    value: 'Up to $100,000',
+    valueSortable: 100000,
+    description: 'Cloud credit vouchers plus 40% rebate on VM purchases in the first year, with technical training and marketing support.',
+    requirements: 'Self-funded and VC-backed startups. Higher credits via partner VCs.',
+    category: 'cloud',
+    applyUrl: 'https://www.tencentcloud.com/act/pro/FreeTier'
+  },
+  {
+    id: 11,
+    company: 'Scaleway',
+    program: 'Scaleway Startup Program',
+    value: 'Up to \u20AC36,000',
+    valueSortable: 36000,
+    description: 'European cloud credits with up to 80% usage coverage for scale-ups and up to 5 years of perks for early joiners.',
+    requirements: 'MVP to Series A+. Credits tiered by stage (\u20AC1K early, \u20AC3.6K seed, \u20AC36K growth).',
+    category: 'cloud',
+    applyUrl: 'https://www.scaleway.com/en/startup-program/'
+  },
+  {
+    id: 12,
+    company: 'Oracle',
+    program: 'Oracle for Startups',
+    value: '$500 + 70% off',
+    valueSortable: 500,
+    description: '$500 in initial OCI credits plus 70% discount on Oracle Cloud services for two years, with mentorship and migration support.',
+    requirements: 'Any stage worldwide (B2B or B2C). No equity taken.',
+    category: 'cloud',
+    applyUrl: 'https://www.oracle.com/startup/'
+  },
+  {
+    id: 13,
     company: 'Vercel',
     program: 'Vercel for Startups',
     value: 'Varies by partner',
@@ -91,7 +158,7 @@ const PERKS = [
 
   // === AI & Machine Learning ===
   {
-    id: 8,
+    id: 14,
     company: 'Anthropic',
     program: 'Anthropic Startup Program',
     value: '$25,000',
@@ -102,7 +169,7 @@ const PERKS = [
     applyUrl: 'https://www.anthropic.com/startups'
   },
   {
-    id: 9,
+    id: 15,
     company: 'Perplexity',
     program: 'Perplexity AI',
     value: '$5,000',
@@ -113,7 +180,7 @@ const PERKS = [
     applyUrl: 'https://www.perplexity.ai/'
   },
   {
-    id: 10,
+    id: 16,
     company: 'ElevenLabs',
     program: 'ElevenLabs Grants Program',
     value: '~$4,000+',
@@ -124,7 +191,7 @@ const PERKS = [
     applyUrl: 'https://elevenlabs.io/grants'
   },
   {
-    id: 11,
+    id: 17,
     company: 'OpenAI',
     program: 'OpenAI Startup Credits',
     value: 'Up to $2,500',
@@ -134,10 +201,54 @@ const PERKS = [
     category: 'ai',
     applyUrl: 'https://openai.com/'
   },
+  {
+    id: 18,
+    company: 'NVIDIA',
+    program: 'NVIDIA Inception',
+    value: 'Free + discounts',
+    valueSortable: 0,
+    description: 'GPU cloud credits, Deep Learning Institute training, preferred hardware pricing, VC networking, and co-marketing.',
+    requirements: 'AI-focused startups at any stage. Free to join.',
+    category: 'ai',
+    applyUrl: 'https://www.nvidia.com/en-us/startups/'
+  },
+  {
+    id: 19,
+    company: 'Cohere',
+    program: 'Cohere for Startups',
+    value: '~25% off',
+    valueSortable: 0,
+    description: 'Discounted API pricing for NLP and large language model services with implementation guidance.',
+    requirements: 'Early-stage startups leveraging NLP. Apply directly or via partner accelerators.',
+    category: 'ai',
+    applyUrl: 'https://cohere.com/startups'
+  },
 
   // === Analytics & Monitoring ===
   {
-    id: 12,
+    id: 20,
+    company: 'Datadog',
+    program: 'Datadog for Startups',
+    value: 'Up to $100,000',
+    valueSortable: 100000,
+    description: 'Full observability platform free for 1 year: infrastructure monitoring, APM, logs, and security with no feature caps.',
+    requirements: 'Series A or earlier. New to Datadog. Referral from partner VC/accelerator.',
+    category: 'analytics',
+    applyUrl: 'https://www.datadoghq.com/partner/datadog-for-startups/'
+  },
+  {
+    id: 21,
+    company: 'Amplitude',
+    program: 'Amplitude Startup Scholarship',
+    value: '$50,000+',
+    valueSortable: 50000,
+    description: 'One year free Growth plan with up to 1.2 billion events, experimentation, session replay, and lifetime discounted pricing.',
+    requirements: 'New customer. <$10M raised. <20 employees, or partner-affiliated.',
+    category: 'analytics',
+    applyUrl: 'https://amplitude.com/startups'
+  },
+  {
+    id: 22,
     company: 'Mixpanel',
     program: 'Mixpanel for Startups',
     value: '$50,000',
@@ -148,7 +259,7 @@ const PERKS = [
     applyUrl: 'https://mixpanel.com/startups/'
   },
   {
-    id: 13,
+    id: 23,
     company: 'PostHog',
     program: 'PostHog for Startups',
     value: '$50,000',
@@ -159,7 +270,7 @@ const PERKS = [
     applyUrl: 'https://posthog.com/startups'
   },
   {
-    id: 14,
+    id: 24,
     company: 'Twilio',
     program: 'Twilio Segment',
     value: '$25,000',
@@ -170,34 +281,12 @@ const PERKS = [
     applyUrl: 'https://segment.com/startup-program/'
   },
   {
-    id: 15,
-    company: 'Amplitude',
-    program: 'Amplitude Startup Scholarship',
-    value: '1 year free',
-    valueSortable: 0,
-    description: 'One year free Growth plan for product analytics and experimentation platform.',
-    requirements: '<20 employees and <$10M funding, or partner-affiliated.',
-    category: 'analytics',
-    applyUrl: 'https://amplitude.com/startups'
-  },
-  {
-    id: 16,
-    company: 'Datadog',
-    program: 'Datadog for Startups',
-    value: '1 year free',
-    valueSortable: 0,
-    description: 'Comprehensive monitoring including APM, infrastructure monitoring, and log management.',
-    requirements: 'New to Datadog. Must apply via referral partner.',
-    category: 'analytics',
-    applyUrl: 'https://www.datadoghq.com/partner/startups/'
-  },
-  {
-    id: 17,
+    id: 25,
     company: 'Sentry',
-    program: 'Sentry Startup Program',
-    value: 'Free + discounts',
-    valueSortable: 0,
-    description: 'Error tracking and performance monitoring with free tier and startup discounts.',
+    program: 'Sentry for Startups',
+    value: 'Up to $5,000',
+    valueSortable: 5000,
+    description: 'Credits for error tracking, crash reporting, and performance monitoring with priority support.',
     requirements: '<2 years old. <$5M raised. New to paid Sentry.',
     category: 'analytics',
     applyUrl: 'https://sentry.io/for/startups/'
@@ -205,7 +294,7 @@ const PERKS = [
 
   // === Developer Tools ===
   {
-    id: 18,
+    id: 26,
     company: 'Retool',
     program: 'Retool Startup Program',
     value: 'Up to $60,000',
@@ -216,7 +305,18 @@ const PERKS = [
     applyUrl: 'https://retool.com/startups'
   },
   {
-    id: 19,
+    id: 27,
+    company: 'GitHub',
+    program: 'GitHub for Startups',
+    value: 'Up to $25,000',
+    valueSortable: 25000,
+    description: '20 seats of GitHub Enterprise free for 1 year with advanced CI/CD, security features, and technical expert access.',
+    requirements: '\u2264Series B. New to GitHub Enterprise. Via partner VC/accelerator or direct.',
+    category: 'devtools',
+    applyUrl: 'https://github.com/enterprise/startups'
+  },
+  {
+    id: 28,
     company: 'Algolia',
     program: 'Algolia Startup Program',
     value: '$10,000',
@@ -227,7 +327,7 @@ const PERKS = [
     applyUrl: 'https://www.algolia.com/startups/'
   },
   {
-    id: 20,
+    id: 29,
     company: 'Notion',
     program: 'Notion for Startups',
     value: 'Up to $1,000',
@@ -238,18 +338,18 @@ const PERKS = [
     applyUrl: 'https://www.notion.so/startups'
   },
   {
-    id: 21,
+    id: 30,
     company: 'Miro',
     program: 'Miro for Startups',
-    value: '$1,000',
-    valueSortable: 1000,
-    description: 'Credits for collaborative whiteboarding and visual workspace platform.',
-    requirements: '<7 years old. <$10M raised. <30 employees.',
+    value: 'Up to $1,500',
+    valueSortable: 1500,
+    description: 'Credits for collaborative whiteboarding and visual workspace platform. Up to $1,500 via partner referrals.',
+    requirements: 'Up to Series A. <7 years old. <$10M raised. <30 employees.',
     category: 'devtools',
     applyUrl: 'https://miro.com/startups/'
   },
   {
-    id: 22,
+    id: 31,
     company: 'Figma',
     program: 'Figma Startup Program',
     value: '$1,000',
@@ -260,18 +360,29 @@ const PERKS = [
     applyUrl: 'https://www.figma.com/startups/'
   },
   {
-    id: 23,
-    company: 'GitHub',
-    program: 'GitHub for Startups',
-    value: '20 free seats',
+    id: 32,
+    company: 'JetBrains',
+    program: 'JetBrains Startup Program',
+    value: '50% off',
     valueSortable: 0,
-    description: '20 seats of GitHub Enterprise free for 12 months for code hosting and collaboration.',
-    requirements: 'Series B or earlier. New to GitHub Enterprise.',
+    description: 'Half-price licensing on up to 10 seats for the full JetBrains IDE suite and team tools like YouTrack.',
+    requirements: '<5 years old. <100 employees. Renewable annually up to 5 years.',
     category: 'devtools',
-    applyUrl: 'https://github.com/enterprise/startups'
+    applyUrl: 'https://www.jetbrains.com/startups/'
   },
   {
-    id: 24,
+    id: 33,
+    company: 'Okta',
+    program: 'Okta for Startups',
+    value: '1 year free',
+    valueSortable: 0,
+    description: 'Free Okta Identity Cloud for up to 25 users and Auth0 for up to 25,000 external users for one year.',
+    requirements: '\u226425 employees. New customer. Standard pricing after 1 year.',
+    category: 'devtools',
+    applyUrl: 'https://auth0.com/startups'
+  },
+  {
+    id: 34,
     company: 'Linear',
     program: 'Linear for Startups',
     value: 'Up to 6 months free',
@@ -282,7 +393,7 @@ const PERKS = [
     applyUrl: 'https://linear.app/startups'
   },
   {
-    id: 25,
+    id: 35,
     company: 'Atlassian',
     program: 'Atlassian for Startups',
     value: 'Free / discounted',
@@ -295,7 +406,7 @@ const PERKS = [
 
   // === Database Services ===
   {
-    id: 26,
+    id: 36,
     company: 'MongoDB',
     program: 'MongoDB for Startups',
     value: 'Up to $20,000',
@@ -306,7 +417,7 @@ const PERKS = [
     applyUrl: 'https://www.mongodb.com/startups'
   },
   {
-    id: 27,
+    id: 37,
     company: 'Couchbase',
     program: 'Couchbase Capella Starter Kit',
     value: '$12,750',
@@ -317,7 +428,7 @@ const PERKS = [
     applyUrl: 'https://www.couchbase.com/startup-kit/'
   },
   {
-    id: 28,
+    id: 38,
     company: 'Supabase',
     program: 'Supabase Startup Credits',
     value: '$300',
@@ -328,7 +439,7 @@ const PERKS = [
     applyUrl: 'https://supabase.com/startups'
   },
   {
-    id: 29,
+    id: 39,
     company: 'PlanetScale',
     program: 'PlanetScale Startup Program',
     value: 'Varies',
@@ -341,7 +452,7 @@ const PERKS = [
 
   // === Communication & Support ===
   {
-    id: 30,
+    id: 40,
     company: 'Twilio',
     program: 'Twilio Startups',
     value: '$500',
@@ -352,7 +463,18 @@ const PERKS = [
     applyUrl: 'https://www.twilio.com/en-us/startups'
   },
   {
-    id: 31,
+    id: 41,
+    company: 'SendGrid',
+    program: 'SendGrid Startup Program',
+    value: '$500',
+    valueSortable: 500,
+    description: 'Credits for transactional and marketing email APIs with deliverability support.',
+    requirements: 'Early-stage. Often bundled via AWS Activate or accelerator perk packs.',
+    category: 'communication',
+    applyUrl: 'https://sendgrid.com/en-us/solutions/sendgrid-for-startups'
+  },
+  {
+    id: 42,
     company: 'Intercom',
     program: 'Intercom Early Stage Program',
     value: 'Up to 95% off',
@@ -363,7 +485,7 @@ const PERKS = [
     applyUrl: 'https://www.intercom.com/early-stage'
   },
   {
-    id: 32,
+    id: 43,
     company: 'HubSpot',
     program: 'HubSpot for Startups',
     value: 'Up to 90% off',
@@ -374,7 +496,18 @@ const PERKS = [
     applyUrl: 'https://www.hubspot.com/startups'
   },
   {
-    id: 33,
+    id: 44,
+    company: 'Slack',
+    program: 'Slack for Startups',
+    value: 'Up to 85% off',
+    valueSortable: 0,
+    description: 'Discounted access to Slack paid plans with full team collaboration and integrations.',
+    requirements: 'Via accelerator, VC portfolio, or partner programs (e.g. Microsoft Founders Hub).',
+    category: 'communication',
+    applyUrl: 'https://slack.com/solutions/startups'
+  },
+  {
+    id: 45,
     company: 'Zendesk',
     program: 'Zendesk for Startups',
     value: '6 months free',
@@ -384,10 +517,21 @@ const PERKS = [
     category: 'communication',
     applyUrl: 'https://www.zendesk.com/startups/'
   },
+  {
+    id: 46,
+    company: 'Pipedrive',
+    program: 'Pipedrive for Startups',
+    value: '50% off',
+    valueSortable: 0,
+    description: 'Discounted sales CRM with deal pipeline tracking, contacts, and automations.',
+    requirements: 'Early-stage. New Pipedrive customers.',
+    category: 'communication',
+    applyUrl: 'https://www.pipedrive.com/en/startup-deal'
+  },
 
   // === Design & Collaboration ===
   {
-    id: 34,
+    id: 47,
     company: 'Canva',
     program: 'Canva for Teams',
     value: 'Free + discounts',
@@ -398,9 +542,55 @@ const PERKS = [
     applyUrl: 'https://www.canva.com/for-teams/'
   },
 
+  // === Financial & Legal ===
+  {
+    id: 48,
+    company: 'Carta',
+    program: 'Carta Launch',
+    value: 'Free',
+    valueSortable: 0,
+    description: 'Free cap table management, equity issuance, SAFEs, and 409A valuations for early-stage companies.',
+    requirements: 'Raised <$1M. \u226425 stakeholders. Free until thresholds exceeded.',
+    category: 'financial',
+    applyUrl: 'https://carta.com/launch/'
+  },
+  {
+    id: 49,
+    company: 'Stripe',
+    program: 'Stripe Atlas',
+    value: '$150 off',
+    valueSortable: 150,
+    description: 'Discounted Delaware C-corp incorporation with banking, tax, and partner perks.',
+    requirements: 'Available in 140+ countries. $500 incorporation fee.',
+    category: 'financial',
+    applyUrl: 'https://stripe.com/atlas'
+  },
+  {
+    id: 50,
+    company: 'Brex',
+    program: 'Brex for Startups',
+    value: 'Partner perks',
+    valueSortable: 0,
+    description: 'Corporate card with no personal guarantee and access to exclusive partner deals.',
+    requirements: 'US-based. EIN required. $50K min cash balance.',
+    category: 'financial',
+    applyUrl: 'https://www.brex.com/startups'
+  },
+  {
+    id: 51,
+    company: 'Ramp',
+    program: 'Ramp Partner Perks',
+    value: 'Software discounts',
+    valueSortable: 0,
+    description: 'Corporate card and expense management with OpenAI credits and software discounts.',
+    requirements: 'US-based LLC/Corp/LP. $75K in US business bank account.',
+    category: 'financial',
+    applyUrl: 'https://ramp.com/partners'
+  },
+
   // === Other Services ===
   {
-    id: 35,
+    id: 53,
     company: 'Freshworks',
     program: 'Freshworks for Startups',
     value: 'Up to $10,000',
@@ -411,18 +601,7 @@ const PERKS = [
     applyUrl: 'https://www.freshworks.com/for-startups/'
   },
   {
-    id: 36,
-    company: 'Stripe',
-    program: 'Stripe Atlas',
-    value: '$150 off',
-    valueSortable: 150,
-    description: 'Discounted Delaware C-corp incorporation with banking, tax, and partner perks.',
-    requirements: 'Available in 140+ countries. $500 incorporation fee.',
-    category: 'other',
-    applyUrl: 'https://stripe.com/atlas'
-  },
-  {
-    id: 37,
+    id: 54,
     company: 'Dropbox',
     program: 'Dropbox for Startups',
     value: '40-90% off',
@@ -433,7 +612,7 @@ const PERKS = [
     applyUrl: 'https://www.dropbox.com/startups'
   },
   {
-    id: 38,
+    id: 55,
     company: 'Zoho',
     program: 'Zoho One for Startups',
     value: '1 year free',
@@ -444,36 +623,198 @@ const PERKS = [
     applyUrl: 'https://www.zoho.com/one/startups.html'
   },
   {
-    id: 39,
-    company: 'Brex',
-    program: 'Brex for Startups',
-    value: 'Partner perks',
-    valueSortable: 0,
-    description: 'Corporate card with no personal guarantee and access to exclusive partner deals.',
-    requirements: 'US-based. EIN required. $50K min cash balance.',
+    id: 56,
+    company: 'Sanity',
+    program: 'Sanity Startup Program',
+    value: 'Up to $9,000',
+    valueSortable: 9000,
+    description: 'One year free Growth plan for headless CMS and content platform.',
+    requirements: '\u226420 employees. \u2264$5M funding. Via VC/incubator partners.',
     category: 'other',
-    applyUrl: 'https://www.brex.com/startups'
+    applyUrl: 'https://www.sanity.io/startups'
   },
   {
-    id: 40,
-    company: 'Ramp',
-    program: 'Ramp Partner Perks',
-    value: 'Software discounts',
-    valueSortable: 0,
-    description: 'Corporate card and expense management with OpenAI credits and software discounts.',
-    requirements: 'US-based LLC/Corp/LP. $75K in US business bank account.',
+    id: 57,
+    company: 'Mux',
+    program: 'Mux for Startups',
+    value: '$500+',
+    valueSortable: 500,
+    description: 'Credits for video streaming and encoding infrastructure with potential for more via partner connections.',
+    requirements: 'Apply. Investor/partner may unlock bigger packages.',
     category: 'other',
-    applyUrl: 'https://ramp.com/partners'
+    applyUrl: 'https://www.mux.com/startups'
+  },
+
+  // === Database Services (continued) ===
+  {
+    id: 58,
+    company: 'Snowflake',
+    program: 'Snowflake Startup Accelerator',
+    value: 'Up to $1,000,000',
+    valueSortable: 1000000,
+    description: 'Up to $1M in free Snowflake credits on AWS over four years through the startup accelerator ecosystem.',
+    requirements: 'Building on Snowflake. Through accelerator ecosystem.',
+    category: 'database',
+    applyUrl: 'https://www.snowflake.com/en/data-cloud/startups/'
   },
   {
-    id: 41,
-    company: 'Gusto',
-    program: 'Gusto for Startups',
-    value: 'Discounted',
+    id: 59,
+    company: 'Neon',
+    program: 'Neon Startup Program',
+    value: 'Up to $100,000',
+    valueSortable: 100000,
+    description: 'Serverless Postgres credits over 12 months with support for startup workloads.',
+    requirements: 'Apply. Rolling review for startups.',
+    category: 'database',
+    applyUrl: 'https://neon.com/startups'
+  },
+  {
+    id: 60,
+    company: 'Aiven',
+    program: 'Aiven for Startups',
+    value: 'Up to $100,000',
+    valueSortable: 100000,
+    description: 'Credits for managed open-source data services including Kafka, Postgres, Redis, and more over 12 months.',
+    requirements: 'Tiered by stage/funding. Partner/VC/incubator affiliation common.',
+    category: 'database',
+    applyUrl: 'https://aiven.io/startups'
+  },
+  {
+    id: 61,
+    company: 'Redis',
+    program: 'Redis Startups Program',
+    value: '6 months free',
     valueSortable: 0,
-    description: 'Discounted payroll, benefits, and HR platform for growing startup teams.',
-    requirements: 'New customers. Various promotional discounts available.',
-    category: 'other',
-    applyUrl: 'https://gusto.com/for-startups'
+    description: 'Free Redis cloud usage for 6 months for qualifying startups.',
+    requirements: 'Qualifying startups. Apply for access.',
+    category: 'database',
+    applyUrl: 'https://redis.io/startups/'
+  },
+  {
+    id: 62,
+    company: 'Pinecone',
+    program: 'Pinecone for Startups',
+    value: 'Free + credits',
+    valueSortable: 0,
+    description: 'Free Standard tier plus Pro support with usage credits and discounts for vector database.',
+    requirements: '<100 employees. Series A or earlier.',
+    category: 'database',
+    applyUrl: 'https://www.pinecone.io/startup-program/'
+  },
+  {
+    id: 63,
+    company: 'CockroachDB',
+    program: 'CockroachDB Cloud Credits',
+    value: '$400',
+    valueSortable: 400,
+    description: '$400 in credits plus ongoing free allowance on basic tiers for distributed SQL database.',
+    requirements: 'Sign up. See pricing page for details.',
+    category: 'database',
+    applyUrl: 'https://www.cockroachlabs.com/pricing/'
+  },
+  {
+    id: 64,
+    company: 'Confluent',
+    program: 'Confluent for Startups',
+    value: 'Credits + support',
+    valueSortable: 0,
+    description: 'Credits, technical help, and community access for real-time data streaming with Apache Kafka.',
+    requirements: 'Apply. AI Accelerator track also available.',
+    category: 'database',
+    applyUrl: 'https://www.confluent.io/startups/'
+  },
+
+  // === Analytics & Monitoring (continued) ===
+  {
+    id: 65,
+    company: 'Grafana Labs',
+    program: 'Grafana Labs Startup Program',
+    value: 'Up to $100,000',
+    valueSortable: 100000,
+    description: 'Grafana Cloud credits for 12 months covering logs, metrics, traces, profiling, and synthetics.',
+    requirements: 'Eligible startups. Apply for the program.',
+    category: 'analytics',
+    applyUrl: 'https://grafana.com/blog/grafana-labs-startup-program/'
+  },
+  {
+    id: 66,
+    company: 'Statsig',
+    program: 'Statsig for Startups',
+    value: '$50,000',
+    valueSortable: 50000,
+    description: '1B events and Enterprise access for 12 months for feature flags, experimentation, and analytics.',
+    requirements: 'Founded <5 years. <$50M funding.',
+    category: 'analytics',
+    applyUrl: 'https://www.statsig.com/startups'
+  },
+
+  // === Developer Tools (continued) ===
+  {
+    id: 67,
+    company: 'GitLab',
+    program: 'GitLab for Startups',
+    value: '1 year free',
+    valueSortable: 0,
+    description: 'GitLab Ultimate free for 1 year (up to 20 seats) for seed-stage startups with year-2 discounts.',
+    requirements: 'Seed: up to $5M funding. Series A/B get discounted pricing.',
+    category: 'devtools',
+    applyUrl: 'https://about.gitlab.com/solutions/startups/'
+  },
+  {
+    id: 68,
+    company: 'Graphite',
+    program: 'Graphite for Startups',
+    value: '$1,500',
+    valueSortable: 1500,
+    description: '$1,500 credit valid for 12 months on Team plan for PR and code review workflow tooling.',
+    requirements: 'Apply via email with company stage details.',
+    category: 'devtools',
+    applyUrl: 'https://graphite.dev/docs/graphite-for-startups'
+  },
+  {
+    id: 69,
+    company: 'Temporal',
+    program: 'Temporal Cloud for Startups',
+    value: '$6,000',
+    valueSortable: 6000,
+    description: '$6,000 in Temporal Cloud credits for durable workflow orchestration platform.',
+    requirements: 'Funded startups. \u2264$30M raised.',
+    category: 'devtools',
+    applyUrl: 'https://temporal.io/startup'
+  },
+
+  // === AI & Machine Learning (continued) ===
+  {
+    id: 70,
+    company: 'RunPod',
+    program: 'RunPod Startup Grants',
+    value: 'Up to 1,000 H100 hours',
+    valueSortable: 0,
+    description: 'Up to 1,000 free H100 compute hours, 1M free serverless GPU requests, plus multi-node tracks.',
+    requirements: 'Apply. Credits tailored to goals/use case.',
+    category: 'ai',
+    applyUrl: 'https://www.runpod.io/startup-program'
+  },
+  {
+    id: 71,
+    company: 'CoreWeave',
+    program: 'CoreWeave Accelerator Program',
+    value: 'Credits + discounts',
+    valueSortable: 0,
+    description: 'GPU cloud credits, compute discounts, and support for AI startups through cohort-based accelerator.',
+    requirements: 'Accelerator cohort-based. Apply for admission.',
+    category: 'ai',
+    applyUrl: 'https://www.coreweave.com/blog/coreweave-launches-startup-accelerator-program-democratizing-access-to-gpu-compute-in-the-cloud'
+  },
+  {
+    id: 72,
+    company: 'AWS',
+    program: 'AWS Generative AI Accelerator',
+    value: 'Up to $1,000,000',
+    valueSortable: 1000000,
+    description: 'Up to $1M in AWS credits for selected startups through an 8-week generative AI accelerator program.',
+    requirements: 'Competitive application. Separate from AWS Activate.',
+    category: 'ai',
+    applyUrl: 'https://aws.amazon.com/startups/generative-ai/accelerator/'
   }
 ];

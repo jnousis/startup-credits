@@ -105,6 +105,7 @@ body {
 .category-heading[data-cat="database"] { border-bottom-color: #27ae60; }
 .category-heading[data-cat="communication"] { border-bottom-color: #3498db; }
 .category-heading[data-cat="design"] { border-bottom-color: #e74c3c; }
+.category-heading[data-cat="financial"] { border-bottom-color: #2c3e50; }
 .category-heading[data-cat="other"] { border-bottom-color: #888; }
 
 .category-count {
@@ -205,6 +206,18 @@ body {
   color: #666;
   text-align: center;
   margin-top: 2pt;
+}
+
+.footer-copyright {
+  font-size: 7pt;
+  color: #666;
+  text-align: center;
+  margin-top: 3pt;
+}
+
+.footer-copyright a {
+  color: #444;
+  text-decoration: none;
 }
 
 /* === LINK STYLING === */

@@ -49,6 +49,9 @@
     document.getElementById('footer-updated').textContent = I18N.ui('footerUpdated');
     document.getElementById('footer-source').textContent = I18N.ui('footerSource');
     document.getElementById('footer-print').textContent = I18N.ui('footerPrint');
+    document.getElementById('footer-copyright').innerHTML = I18N.ui('footerCopyright');
+    const contributeEl = document.getElementById('footer-contribute');
+    if (contributeEl) contributeEl.firstChild.textContent = I18N.ui('footerContribute') + ' ';
 
     // Language toggle - show flag of current language
     langToggle.querySelectorAll('.lang-flag').forEach(f => {
