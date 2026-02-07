@@ -935,7 +935,10 @@ const I18N = (() => {
     }
   };
 
-  let currentLang = localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG;
+  // URL param ?lang=xx overrides localStorage
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  let currentLang = (urlLang && UI[urlLang]) ? urlLang : (localStorage.getItem(STORAGE_KEY) || DEFAULT_LANG);
+  if (urlLang && UI[urlLang]) localStorage.setItem(STORAGE_KEY, urlLang);
 
   function getLang() { return currentLang; }
 

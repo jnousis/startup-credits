@@ -2,7 +2,7 @@
 
 > Every startup perk program in one place. Over **$1.5M+** in potential credits across **78 programs**.
 
-A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English or Greek, or download a print-optimized PDF.
+A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English, German, or Greek, or download a print-optimized PDF.
 
 ---
 
@@ -11,7 +11,8 @@ A static, single-page reference site that curates startup credit and perk progra
 - **78 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
 - **Real-time search** - Debounced (200ms) full-text search across program names, companies, descriptions, and values
 - **Category filtering** - Filter by any of the 9 categories with pill-style toggle buttons
-- **Trilingual support (EN/DE/GR)** - Full English, German, and Greek translations with flag-based language toggle and `localStorage` persistence
+- **Trilingual support (EN/DE/GR)** - Full English, German, and Greek translations with flag-based language toggle, `localStorage` persistence, and URL parameter support (`?lang=el`)
+- **Deal-type filters** - Filter programs by deal type: Free Credits, Free Months, or Discount (combinable with category filters)
 - **PDF download** - Print-optimized output via `window.print()` producing vector-quality, selectable-text PDFs on A4 paper
 - **Eligibility requirements** - Each program card shows specific eligibility criteria (funding stage, company age, employee count, etc.)
 - **Fully responsive** - Mobile-first layout with sticky toolbar and horizontally scrollable filter chips
@@ -53,8 +54,8 @@ No frameworks, no bundlers, no transpilers. The site is a single HTML page with 
 Two exported constants:
 
 - `CATEGORIES` - Array of 9 category objects with `id`, `name`, and `icon` fields
-- `PERKS` - Array of 71 perk objects, each containing:
-  - `id` - Unique numeric identifier (1-72)
+- `PERKS` - Array of 78 perk objects, each containing:
+  - `id` - Unique numeric identifier
   - `company` - Company name (e.g., "Google Cloud")
   - `program` - Program name (e.g., "Google for Startups Cloud Program")
   - `value` - Credit value as a human-readable string (e.g., "Up to $350,000")
@@ -62,13 +63,14 @@ Two exported constants:
   - `description` - One-sentence program description
   - `requirements` - Eligibility criteria
   - `category` - Category ID linking to `CATEGORIES`
+  - `dealType` - One of `'credits'`, `'free'`, `'discount'`, or `'other'` for deal-type filtering
   - `applyUrl` - Direct application URL
 
 ### Internationalization (`i18n.js`)
 
 A self-contained IIFE exposing the global `I18N` object with:
 
-- `getLang()` / `setLang(lang)` - Get/set current language (`'en'`, `'de'`, or `'el'`), persisted in `localStorage`
+- `getLang()` / `setLang(lang)` - Get/set current language (`'en'`, `'de'`, or `'el'`), persisted in `localStorage`. Supports `?lang=` URL parameter override (e.g., `?lang=el` for Greek)
 - `ui(key)` - Returns translated UI string for the current language (buttons, labels, placeholders, footer text, etc.)
 - `categoryName(catId)` - Returns translated category name
 - `perkField(perkId, field)` - Returns translated perk field (`value`, `description`, `requirements`) for non-English languages; returns `null` for English (falling back to canonical `data.js` values)
@@ -80,8 +82,9 @@ The English data in `data.js` serves as the canonical source. German and Greek t
 An IIFE that handles:
 
 - **Initialization** - Applies saved language, renders filter buttons and perk cards
-- **Language toggle** - Cycles through EN/DE/GR, re-renders all content, updates flag opacity states
+- **Language toggle** - Individual flag buttons for EN/DE/GR, re-renders all content, updates active flag state
 - **Category filtering** - Event-delegated click handlers on filter buttons with `aria-pressed` states
+- **Deal-type filtering** - Toggle pills for Free Credits, Free Months, and Discount (OR within deal types, AND with category)
 - **Debounced search** - 200ms debounce on the search input; searches against the current language's translated fields
 - **PDF download** - Temporarily resets filters to show all 78 perks, triggers `window.print()`, then restores previous filter state
 - **Empty state** - Shows a "no results" message with a clear-filters button when search/filter yields zero results
@@ -192,7 +195,7 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 1. **Add to `js/data.js`** - Append a new object to the `PERKS` array:
    ```javascript
    {
-     id: 73,
+     id: 80,
      company: 'Company Name',
      program: 'Program Name',
      value: 'Up to $X,XXX',
@@ -200,6 +203,7 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
      description: 'One-sentence description of what the program offers.',
      requirements: 'Eligibility requirements summary.',
      category: 'cloud', // must match a CATEGORIES id
+     dealType: 'credits', // 'credits', 'free', 'discount', or 'other'
      applyUrl: 'https://example.com/apply'
    }
    ```
@@ -231,11 +235,10 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
 
 ### Add a new language
 
-1. Add a new key to `UI` in `i18n.js` (e.g., `de: { ... }`)
-2. Add a new key to `CATEGORIES_I18N` (e.g., `de: { ... }`)
+1. Add a new key to `UI` in `i18n.js` (e.g., `fr: { ... }`) with all UI strings including `dealCredits`, `dealFree`, `dealDiscount`
+2. Add a new key to `CATEGORIES_I18N` (e.g., `fr: { ... }`)
 3. Add a new key to `PERKS_I18N` with all perk translations
-4. Add a new flag `<span>` to the `#lang-toggle` button in `index.html`
-5. Update the toggle logic in `app.js` to cycle through all languages
+4. Add a new flag `<button class="lang-flag" data-lang="fr" aria-label="Français">🇫🇷</button>` to the `#lang-toggle` div in `index.html`
 
 ---
 
