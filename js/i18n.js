@@ -73,6 +73,29 @@ const I18N = (() => {
       dealFree: 'Gratis-Monate',
       dealDiscount: 'Rabatt',
       switchLang: 'Ελληνικά'
+    },
+    fr: {
+      siteTitle: 'Startup Credits',
+      siteSubtitle: 'Tous les programmes d\'avantages startup en un seul endroit. Plus de <strong>1,5 M$+</strong> en crédits potentiels répartis sur <strong>78 programmes</strong>.',
+      printMeta: 'startupcredits.dev &middot; Mis à jour février 2026',
+      searchPlaceholder: 'Rechercher des programmes...',
+      searchAriaLabel: 'Rechercher des programmes startup',
+      downloadAriaLabel: 'Télécharger en PDF',
+      downloadText: 'Télécharger PDF',
+      resultsCount: (n) => `${n} programme${n !== 1 ? 's' : ''}`,
+      filterAll: 'Tous',
+      emptyState: 'Aucun programme trouvé.',
+      clearFilters: 'Effacer les filtres',
+      footerUpdated: 'Dernière mise à jour : février 2026',
+      footerSource: 'Données issues des pages officielles des programmes. Vérifiez toujours l\'éligibilité directement auprès de chaque fournisseur.',
+      footerPrint: 'Visitez le site web pour les liens de candidature et les dernières mises à jour.',
+      footerCopyright: 'Créé avec ❤️ par <strong>John Nousis</strong>, cofondateur de <a href="https://www.travelmyth.com/" target="_blank" rel="noopener">Travelmyth</a>',
+      footerContribute: 'Envie de contribuer ?',
+      applyBtn: 'Postuler',
+      dealCredits: 'Crédits gratuits',
+      dealFree: 'Mois gratuits',
+      dealDiscount: 'Réduction',
+      switchLang: 'English'
     }
   };
 
@@ -109,6 +132,17 @@ const I18N = (() => {
       design: 'Σχεδιασμός & Συνεργασία',
       financial: 'Οικονομικά & Νομικά',
       other: 'Άλλες Υπηρεσίες'
+    },
+    fr: {
+      cloud: 'Infrastructure Cloud',
+      ai: 'IA & Machine Learning',
+      analytics: 'Analytique & Monitoring',
+      devtools: 'Outils de développement',
+      database: 'Services de base de données',
+      communication: 'Communication & Support',
+      design: 'Design & Collaboration',
+      financial: 'Finance & Juridique',
+      other: 'Autres services'
     }
   };
 
@@ -931,6 +965,415 @@ const I18N = (() => {
         value: 'Έως $16.000',
         description: 'Έως $16K σε πιστώσεις AuraDB με καθοδήγηση ειδικού graph engineer, co-marketing και πρόσβαση κοινότητας.',
         requirements: 'Series B ή νωρίτερα. ≤50 υπάλληλοι. <$3M έσοδα. Εταιρεία προϊόντος.'
+      }
+    },
+    fr: {
+      // === Infrastructure Cloud ===
+      1: {
+        value: 'Jusqu\'à $350 000',
+        description: 'Jusqu\'à $350K en crédits cloud sur deux ans, plus accès à Firebase et support technique pour les startups éligibles.',
+        requirements: 'Seed à Series A. Jusqu\'à $350K pour les startups orientées IA.'
+      },
+      2: {
+        value: 'Jusqu\'à $250 000',
+        description: 'Crédits couvrant Workers, Pages, stockage R2, base de données D1 pour jusqu\'à 3 domaines.',
+        requirements: 'Levée de $50K à $5M. Affiliation à un accelerator/partenaire. Produit logiciel requis.'
+      },
+      3: {
+        value: 'Jusqu\'à $150 000',
+        description: 'Crédits Azure plus GitHub Enterprise (20 postes), Microsoft 365, Visual Studio et crédits OpenAI.',
+        requirements: 'Tous les stades bienvenus. Société privée. Aucune exigence de financement pour le niveau de base.'
+      },
+      4: {
+        value: 'Jusqu\'à $120 000',
+        description: 'Crédits cloud pour plus de 130 services IBM Cloud avec accès aux API Watson AI et support technique.',
+        requirements: 'Stade initial, société privée. Développement sur IBM Cloud.'
+      },
+      5: {
+        value: 'Jusqu\'à $120 000',
+        description: 'Crédits cloud par paliers ($1K Launcher, $20K Gold, jusqu\'à $100K Diamond) pour le calcul, le stockage, l\'IA et plus.',
+        requirements: 'Proposition d\'utilisation cloud requise. Crédits plafonnés à $120K sur la durée.'
+      },
+      6: {
+        value: 'Jusqu\'à $120 000',
+        description: 'Crédits cloud pour VMs Linode, GPUs, stockage avec conseil en architecture. Remises continues en années 2–3.',
+        requirements: 'Jusqu\'à Series B. Nouveau chez Akamai. Candidature en ligne simple.'
+      },
+      7: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Crédits couvrant EC2, S3, Lambda, RDS, DynamoDB et la plupart des services AWS avec support technique.',
+        requirements: 'Pré-Series B. Fondée il y a moins de 10 ans. $1K en libre-service ou jusqu\'à $100K via un partenaire.'
+      },
+      8: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Crédits d\'infrastructure pour Droplets, Kubernetes, bases de données gérées et stockage objet.',
+        requirements: 'Series A ou moins. ≤$10M levés. Adresse e-mail professionnelle requise.'
+      },
+      9: {
+        value: 'Jusqu\'à €100 000',
+        description: 'Crédits d\'infrastructure cloud européenne avec 6 heures de support ingénierie dédié.',
+        requirements: 'Stade initial (START : €10K) ou Series A+ (SCALE : jusqu\'à €100K).'
+      },
+      10: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Bons de crédit cloud plus 40% de remise sur les achats de VM la première année, avec formation technique et support marketing.',
+        requirements: 'Startups autofinancées et soutenues par des VC. Crédits plus élevés via des VC partenaires.'
+      },
+      11: {
+        value: 'Jusqu\'à €36 000',
+        description: 'Crédits cloud européens avec jusqu\'à 80% de couverture d\'utilisation pour les scale-ups et jusqu\'à 5 ans d\'avantages pour les premiers inscrits.',
+        requirements: 'MVP à Series A+. Crédits par palier (€1K initial, €3,6K seed, €36K croissance).'
+      },
+      12: {
+        value: '$500 + 70% de réduction',
+        description: '$500 de crédits OCI initiaux plus 70% de réduction sur les services Oracle Cloud pendant deux ans, avec mentorat et aide à la migration.',
+        requirements: 'Tout stade dans le monde (B2B ou B2C). Aucune prise de participation.'
+      },
+      13: {
+        value: 'Variable selon le partenaire',
+        description: 'Crédits pour plateforme cloud frontend incluant la mise à l\'échelle automatique et les fonctions edge.',
+        requirements: 'Seed à Series A. Via un partenaire VC/accelerator.'
+      },
+      // === IA & Machine Learning ===
+      14: {
+        value: '$25 000',
+        description: 'Crédits API Claude avec limites de débit prioritaires et accès à des événements exclusifs pour fondateurs.',
+        requirements: 'Stade initial. Soutenu par un VC partenaire.'
+      },
+      15: {
+        value: '$5 000',
+        description: 'Crédits API pour la recherche et la récupération d\'informations alimentées par l\'IA.',
+        requirements: 'Via des programmes partenaires. Contactez pour plus de détails.'
+      },
+      16: {
+        value: '~$4 000+',
+        description: '33 millions de caractères d\'accès Scale-tier pour la synthèse vocale et le clonage de voix sur 12 mois.',
+        requirements: '<25 employés. Produit monétisé. Adresse e-mail professionnelle.'
+      },
+      17: {
+        value: 'Jusqu\'à $2 500',
+        description: 'Crédits pour GPT-4, GPT-4o, DALL-E et d\'autres modèles via des programmes partenaires.',
+        requirements: 'Via VC, Microsoft for Startups ou programmes partenaires.'
+      },
+      18: {
+        value: 'Gratuit + réductions',
+        description: 'Crédits cloud GPU, formations Deep Learning Institute, tarifs matériel préférentiels, réseau VC et co-marketing.',
+        requirements: 'Startups orientées IA à tout stade. Inscription gratuite.'
+      },
+      19: {
+        value: '~25% de réduction',
+        description: 'Tarifs API réduits pour les services NLP et de grands modèles de langage avec accompagnement à l\'implémentation.',
+        requirements: 'Startups en stade initial utilisant le NLP. Candidature directe ou via des accelerators partenaires.'
+      },
+      // === Analytique & Monitoring ===
+      20: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Plateforme d\'observabilité complète gratuite pendant 1 an : monitoring d\'infrastructure, APM, logs et sécurité sans limitation de fonctionnalités.',
+        requirements: 'Series A ou avant. Nouveau chez Datadog. Recommandation par un VC/accelerator partenaire.'
+      },
+      21: {
+        value: '$50 000+',
+        description: 'Un an gratuit sur le plan Growth avec jusqu\'à 1,2 milliard d\'événements, expérimentation, session replay et tarifs réduits à vie.',
+        requirements: 'Nouveau client. <$10M levés. <20 employés, ou affilié à un partenaire.'
+      },
+      22: {
+        value: '$50 000',
+        description: 'Un an gratuit sur le plan Growth avec analytique produit et session replay pour jusqu\'à 500K sessions.',
+        requirements: '<5 ans d\'existence. ≤$8M de financement. Implémentation sous 90 jours.'
+      },
+      23: {
+        value: '$50 000',
+        description: 'Analytique tout-en-un, session replay, feature flags, tests A/B et sondages.',
+        requirements: '<2 ans d\'existence. <$5M levés. Approbation automatique.'
+      },
+      24: {
+        value: '$25 000',
+        description: 'Accès complet au Team Plan pour la plateforme de données client connectant plus de 450 applications.',
+        requirements: '<24 mois d\'existence. <$5M de financement. Nouveau chez Segment.'
+      },
+      25: {
+        value: 'Jusqu\'à $5 000',
+        description: 'Crédits pour le suivi d\'erreurs, le reporting de crashs et le monitoring de performance avec support prioritaire.',
+        requirements: '<2 ans d\'existence. <$5M levés. Nouveau client payant Sentry.'
+      },
+      // === Outils de développement ===
+      26: {
+        value: 'Jusqu\'à $60 000',
+        description: 'Un an gratuit plus 25% de réduction la deuxième année pour créer des outils internes et des tableaux de bord.',
+        requirements: '≤Series A. <$10M levés. Fondée il y a moins de 10 ans. Nouveaux clients.'
+      },
+      27: {
+        value: 'Jusqu\'à $25 000',
+        description: '20 postes GitHub Enterprise gratuits pendant 1 an avec CI/CD avancé, fonctionnalités de sécurité et accès à des experts techniques.',
+        requirements: '≤Series B. Nouveau chez GitHub Enterprise. Via un VC/accelerator partenaire ou en direct.'
+      },
+      28: {
+        value: '$10 000',
+        description: 'Crédits pour la plateforme de recherche et de découverte permettant de créer des expériences de recherche rapides et pertinentes.',
+        requirements: '<3 ans d\'existence. <$5M de financement en fonds propres. Nouveau chez Algolia.'
+      },
+      29: {
+        value: 'Jusqu\'à $1 000',
+        description: '6 mois gratuits sur le plan Business avec Notion AI pour la collaboration d\'équipe et la documentation.',
+        requirements: '<100 employés. Non abonné payant à Notion. Adresse e-mail professionnelle.'
+      },
+      30: {
+        value: 'Jusqu\'à $1 500',
+        description: 'Crédits pour le tableau blanc collaboratif et l\'espace de travail visuel. Jusqu\'à $1 500 via des recommandations partenaires.',
+        requirements: 'Jusqu\'à Series A. <7 ans d\'existence. <$10M levés. <30 employés.'
+      },
+      31: {
+        value: '$1 000',
+        description: 'Crédits pour la plateforme de design collaboratif et de prototypage d\'interfaces.',
+        requirements: 'Startups en stade initial. 50% de réduction pendant 6 mois.'
+      },
+      32: {
+        value: '50% de réduction',
+        description: 'Licences à moitié prix sur jusqu\'à 10 postes pour la suite complète d\'IDE JetBrains et les outils d\'équipe comme YouTrack.',
+        requirements: '<5 ans d\'existence. <100 employés. Renouvelable annuellement jusqu\'à 5 ans.'
+      },
+      33: {
+        value: '1 an gratuit',
+        description: 'Okta Identity Cloud gratuit pour jusqu\'à 25 utilisateurs et Auth0 pour jusqu\'à 25 000 utilisateurs externes pendant un an.',
+        requirements: '≤25 employés. Nouveau client. Tarifs standards après la 1ère année.'
+      },
+      34: {
+        value: 'Jusqu\'à 6 mois gratuits',
+        description: 'Outil moderne de suivi des tickets et de gestion de projet conçu pour les équipes logicielles.',
+        requirements: '<50 employés. Affiliation à un partenaire requise.'
+      },
+      35: {
+        value: 'Gratuit / réduit',
+        description: 'Accès gratuit ou à prix réduit à Jira, Confluence et Trello pour la gestion de projet.',
+        requirements: '≤$10M de financement. Financé par VC ou accelerator partenaire. Nouveau client.'
+      },
+      // === Services de base de données ===
+      36: {
+        value: 'Jusqu\'à $20 000',
+        description: 'Crédits pour la base de données cloud Atlas avec support technique et accès à MongoDB University.',
+        requirements: 'Series A ou avant. Produit basé sur un logiciel.'
+      },
+      37: {
+        value: '$12 750',
+        description: 'Crédits Capella, journées de consulting et certification professionnelle pour base de données NoSQL.',
+        requirements: 'Nouveau client Couchbase Capella.'
+      },
+      38: {
+        value: '$300',
+        description: 'Alternative open source à Firebase avec base de données Postgres, authentification et stockage.',
+        requirements: 'Via le programme AWS Activate.'
+      },
+      39: {
+        value: 'Variable',
+        description: 'Crédits pour la plateforme MySQL serverless avec branching et modifications de schéma sans interruption.',
+        requirements: 'Contactez pour les détails d\'éligibilité.'
+      },
+      // === Communication & Support ===
+      40: {
+        value: '$500',
+        description: 'Crédits pour les API voix, vidéo, SMS et messagerie pour intégrer des fonctionnalités de communication.',
+        requirements: 'Compte Twilio/SendGrid/Segment requis.'
+      },
+      41: {
+        value: '$500',
+        description: 'Crédits pour les API d\'e-mails transactionnels et marketing avec support de délivrabilité.',
+        requirements: 'Stade initial. Souvent inclus via AWS Activate ou les packs d\'avantages accelerator.'
+      },
+      42: {
+        value: 'Jusqu\'à 95% de réduction',
+        description: 'Forte réduction sur la plateforme de messagerie client pour l\'engagement, le support et le marketing.',
+        requirements: '≤$1M de financement. <2 ans d\'existence. <5 employés. Nouveau client.'
+      },
+      43: {
+        value: 'Jusqu\'à 90% de réduction',
+        description: 'CRM, automatisation marketing, outils de vente et de service client à tarifs startup.',
+        requirements: 'Seed à Series A. Affiliation à un partenaire ou financement vérifiable.'
+      },
+      44: {
+        value: 'Jusqu\'à 85% de réduction',
+        description: 'Accès à prix réduit aux plans payants Slack avec collaboration d\'équipe complète et intégrations.',
+        requirements: 'Via un accelerator, un portefeuille VC ou des programmes partenaires (ex. Microsoft Founders Hub).'
+      },
+      45: {
+        value: '6 mois gratuits',
+        description: 'Logiciel de service client et help desk gratuit pour les startups éligibles en stade initial.',
+        requirements: 'Nouveau client. Jusqu\'à Series B. <50 employés.'
+      },
+      46: {
+        value: '50% de réduction',
+        description: 'CRM de vente à prix réduit avec suivi de pipeline, contacts et automatisations.',
+        requirements: 'Stade initial. Nouveaux clients Pipedrive.'
+      },
+      // === Design & Collaboration ===
+      47: {
+        value: 'Gratuit + réductions',
+        description: 'Plateforme de design pour créer des supports marketing, des présentations et des éléments de marque.',
+        requirements: 'Offre gratuite disponible. Pas de programme startup officiel.'
+      },
+      // === Finance & Juridique ===
+      48: {
+        value: 'Gratuit',
+        description: 'Gestion gratuite de la table de capitalisation, émission d\'actions, SAFEs et valorisations 409A pour les entreprises en stade initial.',
+        requirements: 'Levée <$1M. ≤25 actionnaires. Gratuit jusqu\'au dépassement des seuils.'
+      },
+      49: {
+        value: '$150 de réduction',
+        description: 'Réduction sur l\'incorporation en Delaware C-corp avec services bancaires, fiscaux et avantages partenaires.',
+        requirements: 'Disponible dans plus de 140 pays. Frais d\'incorporation de $500.'
+      },
+      50: {
+        value: 'Avantages partenaires',
+        description: 'Carte d\'entreprise sans garantie personnelle et accès à des offres partenaires exclusives.',
+        requirements: 'Basé aux États-Unis. EIN requis. Solde minimum de $50K.'
+      },
+      51: {
+        value: 'Réductions logiciels',
+        description: 'Carte d\'entreprise et gestion des dépenses avec crédits OpenAI et réductions sur les logiciels.',
+        requirements: 'LLC/Corp/LP basée aux États-Unis. $75K sur un compte bancaire professionnel américain.'
+      },
+      // === Autres services ===
+      53: {
+        value: 'Jusqu\'à $10 000',
+        description: 'Crédits pour la suite CRM, automatisation marketing et gestion de services.',
+        requirements: '<Series B. <30 agents. 90% de réduction si ≤$4M levés.'
+      },
+      54: {
+        value: '40–90% de réduction',
+        description: 'Accès à prix réduit à Dropbox, DocSend et Dropbox Sign pour la gestion de fichiers.',
+        requirements: 'Via des programmes partenaires. 40% de réduction sur Standard/Advanced.'
+      },
+      55: {
+        value: '1 an gratuit',
+        description: 'Un an gratuit d\'accès à plus de 40 applications incluant CRM, e-mail, gestion de projet et RH.',
+        requirements: 'Nouvel utilisateur Zoho. Certificat DPIIT (Inde) ou partenaire. Régions limitées.'
+      },
+      56: {
+        value: 'Jusqu\'à $9 000',
+        description: 'Un an gratuit sur le plan Growth pour le CMS headless et la plateforme de contenu.',
+        requirements: '≤20 employés. ≤$5M de financement. Via des partenaires VC/incubateur.'
+      },
+      57: {
+        value: '$500+',
+        description: 'Crédits pour l\'infrastructure de streaming et d\'encodage vidéo, avec possibilité d\'obtenir plus via des connexions partenaires.',
+        requirements: 'Postulez. Un investisseur/partenaire peut débloquer des forfaits plus importants.'
+      },
+      // === Services de base de données (suite) ===
+      58: {
+        value: 'Jusqu\'à $1 000 000',
+        description: 'Jusqu\'à $1M en crédits Snowflake gratuits sur AWS sur quatre ans via l\'écosystème d\'accelerators startup.',
+        requirements: 'Développement sur Snowflake. Via l\'écosystème d\'accelerators.'
+      },
+      59: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Crédits Postgres serverless sur 12 mois avec support adapté aux charges de travail startup.',
+        requirements: 'Postulez. Évaluation continue pour les startups.'
+      },
+      60: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Crédits pour les services de données open source gérés incluant Kafka, Postgres, Redis et plus sur 12 mois.',
+        requirements: 'Par paliers selon le stade/financement. Affiliation à un partenaire/VC/incubateur courante.'
+      },
+      61: {
+        value: '6 mois gratuits',
+        description: 'Utilisation gratuite de Redis cloud pendant 6 mois pour les startups éligibles.',
+        requirements: 'Startups éligibles. Postulez pour y accéder.'
+      },
+      62: {
+        value: 'Gratuit + crédits',
+        description: 'Niveau Standard gratuit plus support Pro avec crédits d\'utilisation et réductions pour la base de données vectorielle.',
+        requirements: '<100 employés. Series A ou avant.'
+      },
+      63: {
+        value: '$400',
+        description: '$400 de crédits plus allocation gratuite continue sur les niveaux de base pour la base de données SQL distribuée.',
+        requirements: 'Inscrivez-vous. Consultez la page tarifaire pour les détails.'
+      },
+      64: {
+        value: 'Crédits + support',
+        description: 'Crédits, aide technique et accès communautaire pour le streaming de données en temps réel avec Apache Kafka.',
+        requirements: 'Postulez. Programme AI Accelerator également disponible.'
+      },
+      // === Analytique & Monitoring (suite) ===
+      65: {
+        value: 'Jusqu\'à $100 000',
+        description: 'Crédits Grafana Cloud pendant 12 mois couvrant les logs, métriques, traces, profiling et tests synthétiques.',
+        requirements: 'Startups éligibles. Postulez au programme.'
+      },
+      66: {
+        value: '$50 000',
+        description: '1 milliard d\'événements et accès Enterprise pendant 12 mois pour les feature flags, l\'expérimentation et l\'analytique.',
+        requirements: 'Fondée il y a moins de 5 ans. <$50M de financement.'
+      },
+      // === Outils de développement (suite) ===
+      67: {
+        value: '1 an gratuit',
+        description: 'GitLab Ultimate gratuit pendant 1 an (jusqu\'à 20 postes) pour les startups en phase seed avec réductions la 2e année.',
+        requirements: 'Seed : jusqu\'à $5M de financement. Series A/B avec tarifs réduits.'
+      },
+      68: {
+        value: '$1 500',
+        description: '$1 500 de crédit valable 12 mois sur le plan Team pour les outils de workflow PR et revue de code.',
+        requirements: 'Postulez par e-mail avec les détails sur le stade de l\'entreprise.'
+      },
+      69: {
+        value: '$6 000',
+        description: '$6 000 de crédits Temporal Cloud pour la plateforme d\'orchestration de workflows durables.',
+        requirements: 'Startups financées. ≤$30M levés.'
+      },
+      // === IA & Machine Learning (suite) ===
+      70: {
+        value: 'Jusqu\'à 1 000 heures H100',
+        description: 'Jusqu\'à 1 000 heures de calcul H100 gratuites, 1M de requêtes GPU serverless gratuites, plus des programmes multi-nœuds.',
+        requirements: 'Postulez. Crédits adaptés aux objectifs et cas d\'usage.'
+      },
+      71: {
+        value: 'Crédits + réductions',
+        description: 'Crédits cloud GPU, réductions sur le calcul et support pour les startups IA via un accelerator par cohortes.',
+        requirements: 'Accelerator par cohortes. Postulez pour l\'admission.'
+      },
+      72: {
+        value: 'Jusqu\'à $1 000 000',
+        description: 'Jusqu\'à $1M en crédits AWS pour des startups sélectionnées via un programme accelerator d\'IA générative de 8 semaines.',
+        requirements: 'Candidature compétitive. Programme distinct d\'AWS Activate.'
+      },
+      // === Outils de développement (suite) ===
+      73: {
+        value: '6 mois gratuits',
+        description: '6 mois gratuits de 1Password Business pour la gestion des mots de passe, les coffres-forts sécurisés et le partage d\'identifiants d\'équipe.',
+        requirements: 'Nouveaux comptes uniquement. Via des programmes partenaires (Founder Club, Ramp).'
+      },
+      74: {
+        value: 'Jusqu\'à $2 000',
+        description: 'Crédits pour la plateforme no-code de base de données et gestion de projet avec plus de 50 modèles prêts à l\'emploi.',
+        requirements: 'Stade initial. <50 employés. Nouveau chez Airtable. Jusqu\'à $2K via des programmes partenaires.'
+      },
+      // === Finance & Juridique (suite) ===
+      75: {
+        value: 'Plus de $4 000',
+        description: '40% de réduction sur le plan Performance la 1ère année, 20% la 2e année, avec onboarding personnalisé pour la facturation d\'abonnements.',
+        requirements: 'Réseau accelerator/VC partenaire. Nouveau client. Levée <$5M.'
+      },
+      // === Communication & Support (suite) ===
+      76: {
+        value: 'Jusqu\'à $7 200',
+        description: '6 mois gratuits sur le plan Growth (jusqu\'à 15 utilisateurs) avec aide à l\'onboarding et crédits IA pour les communications client.',
+        requirements: 'Nouveau client. Levée jusqu\'à $10M. Justificatif de financement ou preuve d\'accelerator requis.'
+      },
+      77: {
+        value: '6 mois gratuits',
+        description: '6 mois d\'accès gratuit aux boîtes de réception partagées, base de connaissances, chat en direct, messagerie in-app et gestion client.',
+        requirements: 'Nouveau client. <$1M ARR. Startup tech de moins de 2 ans. Bootstrappers bienvenus.'
+      },
+      78: {
+        value: 'Jusqu\'à $12 025',
+        description: '50% de réduction sur Pro Suite avec jusqu\'à 30 licences gratuites pendant 1 an, plus accompagnement par des experts IA/GTM et accès communautaire.',
+        requirements: 'Financé par VC. Dernière levée <$3M. <30 utilisateurs. Nouveau client. États-Unis/Canada/EMEA.'
+      },
+      // === Services de base de données (suite) ===
+      79: {
+        value: 'Jusqu\'à $16 000',
+        description: 'Jusqu\'à $16K en crédits AuraDB avec accompagnement par un expert graph engineer, co-marketing et accès communautaire.',
+        requirements: 'Series B ou avant. ≤50 employés. <$3M de revenus. Société produit (pas agences).'
       }
     }
   };

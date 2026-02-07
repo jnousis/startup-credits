@@ -2,7 +2,7 @@
 
 > Every startup perk program in one place. Over **$1.5M+** in potential credits across **78 programs**.
 
-A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English, German, or Greek, or download a print-optimized PDF.
+A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English, German, French, or Greek, or download a print-optimized PDF.
 
 ---
 
@@ -11,7 +11,7 @@ A static, single-page reference site that curates startup credit and perk progra
 - **78 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
 - **Real-time search** - Debounced (200ms) full-text search across program names, companies, descriptions, and values
 - **Category filtering** - Filter by any of the 9 categories with pill-style toggle buttons
-- **Trilingual support (EN/DE/GR)** - Full English, German, and Greek translations with flag-based language toggle, `localStorage` persistence, and URL parameter support (`?lang=el`)
+- **Multilingual support (EN/DE/FR/GR)** - Full English, German, French, and Greek translations with flag-based language toggle, `localStorage` persistence, and URL parameter support (e.g., `?lang=fr`)
 - **Deal-type filters** - Filter programs by deal type: Free Credits, Free Months, or Discount (combinable with category filters)
 - **PDF download** - Print-optimized output via `window.print()` producing vector-quality, selectable-text PDFs on A4 paper
 - **Eligibility requirements** - Each program card shows specific eligibility criteria (funding stage, company age, employee count, etc.)
@@ -30,7 +30,7 @@ startup-credits/
 │   ├── styles.css      # Screen styles with CSS custom properties
 │   └── print.css       # Print-only styles (A4, 3-column compact grid)
 ├── js/
-│   ├── i18n.js         # Internationalization module (EN + DE + GR translations)
+│   ├── i18n.js         # Internationalization module (EN + DE + FR + GR translations)
 │   ├── data.js         # All 78 perks as JS constants (CATEGORIES + PERKS)
 │   └── app.js          # Rendering, filtering, search, PDF, language toggle
 └── README.md
@@ -70,19 +70,19 @@ Two exported constants:
 
 A self-contained IIFE exposing the global `I18N` object with:
 
-- `getLang()` / `setLang(lang)` - Get/set current language (`'en'`, `'de'`, or `'el'`), persisted in `localStorage`. Supports `?lang=` URL parameter override (e.g., `?lang=el` for Greek)
+- `getLang()` / `setLang(lang)` - Get/set current language (`'en'`, `'de'`, `'fr'`, or `'el'`), persisted in `localStorage`. Supports `?lang=` URL parameter override (e.g., `?lang=fr` for French)
 - `ui(key)` - Returns translated UI string for the current language (buttons, labels, placeholders, footer text, etc.)
 - `categoryName(catId)` - Returns translated category name
 - `perkField(perkId, field)` - Returns translated perk field (`value`, `description`, `requirements`) for non-English languages; returns `null` for English (falling back to canonical `data.js` values)
 
-The English data in `data.js` serves as the canonical source. German and Greek translations for all 78 programs are stored in the `PERKS_I18N.de` and `PERKS_I18N.el` maps inside `i18n.js`.
+The English data in `data.js` serves as the canonical source. German, French, and Greek translations for all 78 programs are stored in the `PERKS_I18N.de`, `PERKS_I18N.fr`, and `PERKS_I18N.el` maps inside `i18n.js`.
 
 ### Application logic (`app.js`)
 
 An IIFE that handles:
 
 - **Initialization** - Applies saved language, renders filter buttons and perk cards
-- **Language toggle** - Individual flag buttons for EN/DE/GR, re-renders all content, updates active flag state
+- **Language toggle** - Individual flag buttons for EN/DE/FR/GR, re-renders all content, updates active flag state
 - **Category filtering** - Event-delegated click handlers on filter buttons with `aria-pressed` states
 - **Deal-type filtering** - Toggle pills for Free Credits, Free Months, and Discount (OR within deal types, AND with category)
 - **Debounced search** - 200ms debounce on the search input; searches against the current language's translated fields
@@ -205,7 +205,7 @@ Contributions are welcome and encouraged! Whether you want to add a missing prog
 
 - **New programs** - Know a startup perk program we're missing? Add it!
 - **Updated information** - Credit amounts, eligibility requirements, or URLs that have changed
-- **New languages** - Translations beyond English, German, and Greek
+- **New languages** - Translations beyond English, German, French, and Greek
 - **Bug fixes** - Layout issues, broken links, accessibility improvements
 - **Documentation** - Typos, clearer instructions, better examples
 
@@ -213,7 +213,7 @@ Contributions are welcome and encouraged! Whether you want to add a missing prog
 
 - Keep the vanilla JS approach (no frameworks, no build tools, no npm packages)
 - Test that your changes work in the browser before submitting
-- If adding a program, include translations for all supported languages (German and Greek). Machine translations are fine as a starting point; they can be refined in review
+- If adding a program, include translations for all supported languages (German, French, and Greek). Machine translations are fine as a starting point; they can be refined in review
 - One program per commit makes reviews easier, but batching related changes is also fine
 
 ---
@@ -238,13 +238,19 @@ Contributions are welcome and encouraged! Whether you want to add a missing prog
    }
    ```
 
-2. **Add translations to `js/i18n.js`** - Add entries to `PERKS_I18N.de` and `PERKS_I18N.el`:
+2. **Add translations to `js/i18n.js`** - Add entries to `PERKS_I18N.de`, `PERKS_I18N.fr`, and `PERKS_I18N.el`:
    ```javascript
    // German
    80: {
      value: 'Bis zu $X.XXX',
      description: 'Beschreibung auf Deutsch.',
      requirements: 'Berechtigungsanforderungen.'
+   }
+   // French
+   80: {
+     value: 'Jusqu\'à X XXX $',
+     description: 'Description en français.',
+     requirements: 'Conditions d\'éligibilité.'
    }
    // Greek
    80: {
@@ -265,10 +271,12 @@ Contributions are welcome and encouraged! Whether you want to add a missing prog
 
 ### Add a new language
 
-1. Add a new key to `UI` in `i18n.js` (e.g., `fr: { ... }`) with all UI strings including `dealCredits`, `dealFree`, `dealDiscount`
-2. Add a new key to `CATEGORIES_I18N` (e.g., `fr: { ... }`)
+1. Add a new key to `UI` in `i18n.js` (e.g., `es: { ... }`) with all UI strings including `dealCredits`, `dealFree`, `dealDiscount`
+2. Add a new key to `CATEGORIES_I18N` (e.g., `es: { ... }`)
 3. Add a new key to `PERKS_I18N` with all perk translations
-4. Add a new flag `<button class="lang-flag" data-lang="fr" aria-label="Français">🇫🇷</button>` to the `#lang-toggle` div in `index.html`
+4. Add a new flag `<button class="lang-flag" data-lang="es" aria-label="Español">🇪🇸</button>` to the `#lang-toggle` div in `index.html`
+
+No changes needed in `app.js` or `styles.css` — the language system auto-detects new languages from the i18n data and flag buttons.
 
 ---
 
