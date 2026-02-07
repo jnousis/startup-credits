@@ -3,6 +3,7 @@
 
   // === STATE ===
   let activeCategory = 'all';
+  let activeDealTypes = new Set();
   let searchQuery = '';
 
   // === DOM REFS ===
@@ -19,6 +20,7 @@
   function init() {
     applyLanguage();
     renderFilterButtons();
+    renderDealFilters();
     renderPerks();
     bindEvents();
   }
@@ -53,11 +55,12 @@
     const contributeEl = document.getElementById('footer-contribute');
     if (contributeEl) contributeEl.firstChild.textContent = I18N.ui('footerContribute') + ' ';
 
-    // Language toggle - show flag of current language
+    // Language toggle - highlight active flag
     langToggle.querySelectorAll('.lang-flag').forEach(f => {
-      f.classList.toggle('active', f.dataset.lang === I18N.getLang());
+      const isActive = f.dataset.lang === I18N.getLang();
+      f.classList.toggle('active', isActive);
+      f.setAttribute('aria-checked', isActive);
     });
-    langToggle.title = I18N.ui('switchLang');
   }
 
   // === RENDER FILTER BUTTONS ===
@@ -65,6 +68,19 @@
     filterButtonsContainer.innerHTML = CATEGORIES.map(cat =>
       `<button class="filter-btn" data-category="${cat.id}" aria-pressed="false">${I18N.categoryName(cat.id)}</button>`
     ).join('');
+  }
+
+  // === RENDER DEAL FILTERS ===
+  function renderDealFilters() {
+    document.getElementById('deal-credits').textContent = I18N.ui('dealCredits');
+    document.getElementById('deal-free').textContent = I18N.ui('dealFree');
+    document.getElementById('deal-discount').textContent = I18N.ui('dealDiscount');
+
+    document.querySelectorAll('.filter-btn--deal').forEach(btn => {
+      const isActive = activeDealTypes.has(btn.dataset.deal);
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive);
+    });
   }
 
   // === RENDER PERKS ===
@@ -125,7 +141,9 @@
   function getFilteredPerks() {
     return PERKS.filter(perk => {
       const matchesCategory = activeCategory === 'all' || perk.category === activeCategory;
-      if (searchQuery === '') return matchesCategory;
+      const matchesDeal = activeDealTypes.size === 0 || activeDealTypes.has(perk.dealType);
+
+      if (searchQuery === '') return matchesCategory && matchesDeal;
 
       const program = (I18N.perkField(perk.id, 'program') || perk.program).toLowerCase();
       const company = perk.company.toLowerCase();
@@ -137,7 +155,7 @@
         description.includes(searchQuery) ||
         value.includes(searchQuery);
 
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesDeal && matchesSearch;
     });
   }
 
@@ -151,7 +169,7 @@
 
   // === UPDATE ACTIVE FILTER BUTTON ===
   function updateActiveFilter(categoryId) {
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.filter-btn:not(.filter-btn--deal)').forEach(btn => {
       const isActive = btn.dataset.category === categoryId;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', isActive);
@@ -173,18 +191,34 @@
     // Category filter (event delegation)
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
+      if (!btn || btn.classList.contains('filter-btn--deal')) return;
       activeCategory = btn.dataset.category;
       updateActiveFilter(activeCategory);
       renderPerks();
     });
 
-    // Language toggle
-    langToggle.addEventListener('click', () => {
-      const newLang = I18N.getLang() === 'en' ? 'el' : 'en';
-      I18N.setLang(newLang);
+    // Deal-type filter (event delegation)
+    document.getElementById('deal-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn--deal');
+      if (!btn) return;
+      const deal = btn.dataset.deal;
+      if (activeDealTypes.has(deal)) {
+        activeDealTypes.delete(deal);
+      } else {
+        activeDealTypes.add(deal);
+      }
+      renderDealFilters();
+      renderPerks();
+    });
+
+    // Language toggle - click individual flags
+    langToggle.addEventListener('click', (e) => {
+      const flag = e.target.closest('.lang-flag');
+      if (!flag || flag.dataset.lang === I18N.getLang()) return;
+      I18N.setLang(flag.dataset.lang);
       applyLanguage();
       renderFilterButtons();
+      renderDealFilters();
       renderPerks();
       updateActiveFilter(activeCategory);
     });
@@ -193,14 +227,17 @@
     downloadBtn.addEventListener('click', () => {
       // Save current state
       const prevCategory = activeCategory;
+      const prevDealTypes = new Set(activeDealTypes);
       const prevSearch = searchQuery;
       const prevInputVal = searchInput.value;
 
       // Reset to show all
       activeCategory = 'all';
+      activeDealTypes.clear();
       searchQuery = '';
       searchInput.value = '';
       updateActiveFilter('all');
+      renderDealFilters();
       renderPerks();
 
       // Print after DOM update
@@ -209,9 +246,11 @@
 
         // Restore previous state
         activeCategory = prevCategory;
+        activeDealTypes = prevDealTypes;
         searchQuery = prevSearch;
         searchInput.value = prevInputVal;
         updateActiveFilter(prevCategory);
+        renderDealFilters();
         renderPerks();
       });
     });
@@ -219,9 +258,11 @@
     // Clear search button (in empty state)
     clearSearchBtn.addEventListener('click', () => {
       activeCategory = 'all';
+      activeDealTypes.clear();
       searchQuery = '';
       searchInput.value = '';
       updateActiveFilter('all');
+      renderDealFilters();
       renderPerks();
       searchInput.focus();
     });

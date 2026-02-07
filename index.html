@@ -25,7 +25,7 @@
     <div class="container">
       <div class="header-content">
         <h1 class="site-title" id="site-title">Startup Credits</h1>
-        <p class="site-subtitle" id="site-subtitle">Every startup perk program in one place. Over <strong>$1.5M+</strong> in potential credits across <strong>71 programs</strong>.</p>
+        <p class="site-subtitle" id="site-subtitle">Every startup perk program in one place. Over <strong>$1.5M+</strong> in potential credits across <strong>78 programs</strong>.</p>
       </div>
       <div class="print-meta" id="print-meta">startupcredits.dev &middot; Updated February 2026</div>
     </div>
@@ -40,20 +40,28 @@
           <input type="search" id="search-input" placeholder="Search programs..." aria-label="Search startup perk programs">
         </div>
         <div class="toolbar-actions">
-          <button id="lang-toggle" class="btn-lang" aria-label="Switch language">
-            <span class="lang-flag" data-lang="en">🇬🇧</span>
-            <span class="lang-flag" data-lang="el">🇬🇷</span>
-          </button>
+          <div id="lang-toggle" class="lang-toggle" role="radiogroup" aria-label="Select language">
+            <button class="lang-flag" data-lang="en" aria-label="English">🇬🇧</button>
+            <button class="lang-flag" data-lang="de" aria-label="Deutsch">🇩🇪</button>
+            <button class="lang-flag" data-lang="el" aria-label="Ελληνικά">🇬🇷</button>
+          </div>
           <button id="download-pdf" class="btn-download" aria-label="Download as PDF">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span id="download-text">Download PDF</span>
           </button>
-          <span id="results-count" class="results-count" aria-live="polite">71 programs</span>
+          <span id="results-count" class="results-count" aria-live="polite">78 programs</span>
         </div>
       </div>
       <div class="filter-row">
         <button class="filter-btn active" data-category="all" id="filter-all">All</button>
         <div id="filter-buttons" class="filter-buttons"></div>
+      </div>
+      <div class="filter-row deal-filter-row">
+        <div id="deal-filters" class="filter-buttons">
+          <button class="filter-btn filter-btn--deal" data-deal="credits" id="deal-credits">Free Credits</button>
+          <button class="filter-btn filter-btn--deal" data-deal="free" id="deal-free">Free Months</button>
+          <button class="filter-btn filter-btn--deal" data-deal="discount" id="deal-discount">Discount</button>
+        </div>
       </div>
     </div>
   </section>

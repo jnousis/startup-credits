@@ -1,6 +1,6 @@
 # Startup Credits
 
-> Every startup perk program in one place. Over **$1.5M+** in potential credits across **71 programs**.
+> Every startup perk program in one place. Over **$1.5M+** in potential credits across **78 programs**.
 
 A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English or Greek, or download a print-optimized PDF.
 
@@ -8,10 +8,10 @@ A static, single-page reference site that curates startup credit and perk progra
 
 ## Features
 
-- **71 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
+- **78 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
 - **Real-time search** - Debounced (200ms) full-text search across program names, companies, descriptions, and values
 - **Category filtering** - Filter by any of the 9 categories with pill-style toggle buttons
-- **Bilingual support (EN/GR)** - Full English and Greek translations with flag-based language toggle and `localStorage` persistence
+- **Trilingual support (EN/DE/GR)** - Full English, German, and Greek translations with flag-based language toggle and `localStorage` persistence
 - **PDF download** - Print-optimized output via `window.print()` producing vector-quality, selectable-text PDFs on A4 paper
 - **Eligibility requirements** - Each program card shows specific eligibility criteria (funding stage, company age, employee count, etc.)
 - **Fully responsive** - Mobile-first layout with sticky toolbar and horizontally scrollable filter chips
@@ -29,8 +29,8 @@ startup-credits/
 │   ├── styles.css      # Screen styles with CSS custom properties
 │   └── print.css       # Print-only styles (A4, 3-column compact grid)
 ├── js/
-│   ├── i18n.js         # Internationalization module (EN + GR translations)
-│   ├── data.js         # All 71 perks as JS constants (CATEGORIES + PERKS)
+│   ├── i18n.js         # Internationalization module (EN + DE + GR translations)
+│   ├── data.js         # All 78 perks as JS constants (CATEGORIES + PERKS)
 │   └── app.js          # Rendering, filtering, search, PDF, language toggle
 └── README.md
 ```
@@ -68,22 +68,22 @@ Two exported constants:
 
 A self-contained IIFE exposing the global `I18N` object with:
 
-- `getLang()` / `setLang(lang)` - Get/set current language (`'en'` or `'el'`), persisted in `localStorage`
+- `getLang()` / `setLang(lang)` - Get/set current language (`'en'`, `'de'`, or `'el'`), persisted in `localStorage`
 - `ui(key)` - Returns translated UI string for the current language (buttons, labels, placeholders, footer text, etc.)
 - `categoryName(catId)` - Returns translated category name
 - `perkField(perkId, field)` - Returns translated perk field (`value`, `description`, `requirements`) for non-English languages; returns `null` for English (falling back to canonical `data.js` values)
 
-The English data in `data.js` serves as the canonical source. Greek translations for all 71 programs are stored in the `PERKS_I18N.el` map inside `i18n.js`.
+The English data in `data.js` serves as the canonical source. German and Greek translations for all 78 programs are stored in the `PERKS_I18N.de` and `PERKS_I18N.el` maps inside `i18n.js`.
 
 ### Application logic (`app.js`)
 
 An IIFE that handles:
 
 - **Initialization** - Applies saved language, renders filter buttons and perk cards
-- **Language toggle** - Switches between EN/GR, re-renders all content, updates flag opacity states
+- **Language toggle** - Cycles through EN/DE/GR, re-renders all content, updates flag opacity states
 - **Category filtering** - Event-delegated click handlers on filter buttons with `aria-pressed` states
 - **Debounced search** - 200ms debounce on the search input; searches against the current language's translated fields
-- **PDF download** - Temporarily resets filters to show all 71 perks, triggers `window.print()`, then restores previous filter state
+- **PDF download** - Temporarily resets filters to show all 78 perks, triggers `window.print()`, then restores previous filter state
 - **Empty state** - Shows a "no results" message with a clear-filters button when search/filter yields zero results
 
 ### Screen styles (`styles.css`)
@@ -100,7 +100,7 @@ Built with CSS custom properties (design tokens) for:
 Loaded via `<link rel="stylesheet" href="css/print.css" media="print">` so it only applies during printing:
 
 - **A4 page setup** with 1.2cm margins
-- **3-column grid** fitting ~24 cards per page (all 71 perks in ~3 pages)
+- **3-column grid** fitting ~24 cards per page (all 78 perks in ~3 pages)
 - **Compact card layout** with 6-9.5pt fonts
 - **Hidden interactive elements** (toolbar, search, apply buttons, filter chips)
 - **Shown print-only elements** (site URL, print footer)
@@ -116,11 +116,11 @@ Loaded via `<link rel="stylesheet" href="css/print.css" media="print">` so it on
 | Cloud Infrastructure | 13 | `#0071e3` |
 | AI & Machine Learning | 9 | `#9b59b6` |
 | Analytics & Monitoring | 8 | `#e67e22` |
-| Developer Tools | 13 | `#1abc9c` |
-| Database Services | 11 | `#27ae60` |
-| Communication & Support | 7 | `#3498db` |
+| Developer Tools | 15 | `#1abc9c` |
+| Database Services | 12 | `#27ae60` |
+| Communication & Support | 10 | `#3498db` |
 | Design & Collaboration | 1 | `#e74c3c` |
-| Financial & Legal | 4 | `#2c3e50` |
+| Financial & Legal | 5 | `#2c3e50` |
 | Other Services | 5 | `#6e6e73` |
 
 ---
@@ -137,19 +137,19 @@ Anthropic, Perplexity, ElevenLabs, OpenAI, NVIDIA, Cohere, RunPod, CoreWeave, AW
 Datadog, Amplitude, Mixpanel, PostHog, Twilio Segment, Sentry, Grafana Labs, Statsig
 
 ### Developer Tools
-Retool, GitHub, Algolia, Notion, Miro, Figma, JetBrains, Okta, Linear, Atlassian, GitLab, Graphite, Temporal
+Retool, GitHub, Algolia, Notion, Miro, Figma, JetBrains, Okta, Linear, Atlassian, GitLab, Graphite, Temporal, 1Password, Airtable
 
 ### Database Services
-MongoDB, Couchbase, Supabase, PlanetScale, Snowflake, Neon, Aiven, Redis, Pinecone, CockroachDB, Confluent
+MongoDB, Couchbase, Supabase, PlanetScale, Snowflake, Neon, Aiven, Redis, Pinecone, CockroachDB, Confluent, Neo4j
 
 ### Communication & Support
-Twilio, SendGrid, Intercom, HubSpot, Slack, Zendesk, Pipedrive
+Twilio, SendGrid, Intercom, HubSpot, Slack, Zendesk, Pipedrive, Front, Help Scout, Salesforce
 
 ### Design & Collaboration
 Canva
 
 ### Financial & Legal
-Carta, Stripe Atlas, Brex, Ramp
+Carta, Stripe Atlas, Brex, Ramp, Chargebee
 
 ### Other Services
 Freshworks, Dropbox, Zoho, Sanity, Mux
@@ -204,9 +204,16 @@ The site is configured for GitHub Pages deployment from the `main` branch root:
    }
    ```
 
-2. **Add Greek translation to `js/i18n.js`** - Add an entry to `PERKS_I18N.el`:
+2. **Add translations to `js/i18n.js`** - Add entries to `PERKS_I18N.de` and `PERKS_I18N.el`:
    ```javascript
-   56: {
+   // German
+   73: {
+     value: 'Bis zu $X.XXX',
+     description: 'Beschreibung auf Deutsch.',
+     requirements: 'Berechtigungsanforderungen.'
+   }
+   // Greek
+   73: {
      value: 'Έως $X.XXX',
      description: 'Περιγραφή στα ελληνικά.',
      requirements: 'Απαιτήσεις επιλεξιμότητας.'
