@@ -14,15 +14,28 @@
   const emptyState = document.getElementById('empty-state');
   const downloadBtn = document.getElementById('download-pdf');
   const clearSearchBtn = document.getElementById('clear-search');
-  const langToggle = document.getElementById('lang-toggle');
+  const langDropdown = document.getElementById('lang-dropdown');
+  const langTrigger = langDropdown.querySelector('.lang-trigger');
+  const langList = langDropdown.querySelector('.lang-list');
 
   // === INIT ===
   function init() {
+    renderLangOptions();
     applyLanguage();
     renderFilterButtons();
     renderDealFilters();
     renderPerks();
     bindEvents();
+  }
+
+  // === RENDER LANGUAGE OPTIONS ===
+  function renderLangOptions() {
+    langList.innerHTML = I18N.LANGUAGES.map(l =>
+      `<li class="lang-option" role="option" data-lang="${l.code}" aria-selected="${l.code === I18N.getLang()}">
+        <span class="lang-option-flag">${l.flag}</span>
+        <span class="lang-option-label">${l.label}</span>
+      </li>`
+    ).join('');
   }
 
   // === APPLY LANGUAGE TO STATIC DOM ===
@@ -55,11 +68,14 @@
     const contributeEl = document.getElementById('footer-contribute');
     if (contributeEl) contributeEl.firstChild.textContent = I18N.ui('footerContribute') + ' ';
 
-    // Language toggle - highlight active flag
-    langToggle.querySelectorAll('.lang-flag').forEach(f => {
-      const isActive = f.dataset.lang === I18N.getLang();
-      f.classList.toggle('active', isActive);
-      f.setAttribute('aria-checked', isActive);
+    // Language dropdown - update trigger to show current language
+    const currentLang = I18N.LANGUAGES.find(l => l.code === I18N.getLang());
+    if (currentLang) {
+      langTrigger.querySelector('.lang-trigger-flag').textContent = currentLang.flag;
+      langTrigger.querySelector('.lang-trigger-label').textContent = currentLang.label;
+    }
+    langList.querySelectorAll('.lang-option').forEach(opt => {
+      opt.setAttribute('aria-selected', opt.dataset.lang === I18N.getLang());
     });
   }
 
@@ -211,16 +227,90 @@
       renderPerks();
     });
 
-    // Language toggle - click individual flags
-    langToggle.addEventListener('click', (e) => {
-      const flag = e.target.closest('.lang-flag');
-      if (!flag || flag.dataset.lang === I18N.getLang()) return;
-      I18N.setLang(flag.dataset.lang);
-      applyLanguage();
-      renderFilterButtons();
-      renderDealFilters();
-      renderPerks();
-      updateActiveFilter(activeCategory);
+    // Language dropdown - toggle open/close
+    langTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = langDropdown.classList.toggle('open');
+      langTrigger.setAttribute('aria-expanded', isOpen);
+      if (isOpen) {
+        // Focus the current language option
+        const current = langList.querySelector('[aria-selected="true"]');
+        if (current) current.classList.add('focused');
+      } else {
+        langList.querySelectorAll('.lang-option').forEach(o => o.classList.remove('focused'));
+      }
+    });
+
+    // Language dropdown - select language
+    langList.addEventListener('click', (e) => {
+      const option = e.target.closest('.lang-option');
+      if (!option) return;
+      const lang = option.dataset.lang;
+      if (lang !== I18N.getLang()) {
+        I18N.setLang(lang);
+        applyLanguage();
+        renderFilterButtons();
+        renderDealFilters();
+        renderPerks();
+        updateActiveFilter(activeCategory);
+      }
+      langDropdown.classList.remove('open');
+      langTrigger.setAttribute('aria-expanded', 'false');
+      langList.querySelectorAll('.lang-option').forEach(o => o.classList.remove('focused'));
+    });
+
+    // Language dropdown - close on outside click
+    document.addEventListener('click', (e) => {
+      if (!langDropdown.contains(e.target)) {
+        langDropdown.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+        langList.querySelectorAll('.lang-option').forEach(o => o.classList.remove('focused'));
+      }
+    });
+
+    // Language dropdown - keyboard navigation
+    langDropdown.addEventListener('keydown', (e) => {
+      const isOpen = langDropdown.classList.contains('open');
+      const options = [...langList.querySelectorAll('.lang-option')];
+      const focused = langList.querySelector('.lang-option.focused');
+      let focusedIndex = focused ? options.indexOf(focused) : -1;
+
+      if (e.key === 'Escape') {
+        langDropdown.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+        options.forEach(o => o.classList.remove('focused'));
+        langTrigger.focus();
+        e.preventDefault();
+        return;
+      }
+
+      if (!isOpen && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown')) {
+        langDropdown.classList.add('open');
+        langTrigger.setAttribute('aria-expanded', 'true');
+        const current = langList.querySelector('[aria-selected="true"]');
+        if (current) current.classList.add('focused');
+        e.preventDefault();
+        return;
+      }
+
+      if (!isOpen) return;
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        options.forEach(o => o.classList.remove('focused'));
+        focusedIndex = (focusedIndex + 1) % options.length;
+        options[focusedIndex].classList.add('focused');
+        options[focusedIndex].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        options.forEach(o => o.classList.remove('focused'));
+        focusedIndex = focusedIndex <= 0 ? options.length - 1 : focusedIndex - 1;
+        options[focusedIndex].classList.add('focused');
+        options[focusedIndex].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (focused) focused.click();
+      }
     });
 
     // PDF download
