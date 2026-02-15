@@ -58,7 +58,7 @@ const PERKS = [
     requirements: 'Early-stage, privately held. Building on IBM Cloud.',
     category: 'cloud',
     dealType: 'credits',
-    applyUrl: 'https://www.ibm.com/products/cloud-startup-program'
+    applyUrl: 'https://rihub.org/startup-with-ibm/'
   },
   {
     id: 5,
@@ -154,7 +154,7 @@ const PERKS = [
     requirements: 'Any stage worldwide (B2B or B2C). No equity taken.',
     category: 'cloud',
     dealType: 'discount',
-    applyUrl: 'https://www.oracle.com/startup/'
+    applyUrl: 'https://www.oracle.com/cloud/oracle-for-startups/'
   },
   {
     id: 13,
@@ -192,7 +192,7 @@ const PERKS = [
     requirements: 'Via partner programs. Contact for details.',
     category: 'ai',
     dealType: 'credits',
-    applyUrl: 'https://www.perplexity.ai/'
+    applyUrl: 'https://www.perplexity.ai/startups'
   },
   {
     id: 16,
@@ -216,7 +216,7 @@ const PERKS = [
     requirements: 'Via VC, Microsoft for Startups, or partner programs.',
     category: 'ai',
     dealType: 'credits',
-    applyUrl: 'https://openai.com/'
+    applyUrl: 'https://openai.com/startups/'
   },
   {
     id: 18,
@@ -240,7 +240,7 @@ const PERKS = [
     requirements: 'Early-stage startups leveraging NLP. Apply directly or via partner accelerators.',
     category: 'ai',
     dealType: 'discount',
-    applyUrl: 'https://cohere.com/startups'
+    applyUrl: 'https://cohere.com/blog/cohere-launches-startup-program'
   },
 
   // === Analytics & Monitoring ===
@@ -302,7 +302,7 @@ const PERKS = [
     requirements: '<24 months old. <$5M funding. New to Segment.',
     category: 'analytics',
     dealType: 'credits',
-    applyUrl: 'https://segment.com/startup-program/'
+    applyUrl: 'https://www.twilio.com/en-us/solutions/startups'
   },
   {
     id: 25,
@@ -352,7 +352,7 @@ const PERKS = [
     requirements: '<3 years old. <$5M equity funding. New to Algolia.',
     category: 'devtools',
     dealType: 'credits',
-    applyUrl: 'https://www.algolia.com/startups/'
+    applyUrl: 'https://www.algolia.com/industries/startups'
   },
   {
     id: 29,
@@ -377,18 +377,6 @@ const PERKS = [
     category: 'devtools',
     dealType: 'credits',
     applyUrl: 'https://miro.com/startups/'
-  },
-  {
-    id: 31,
-    company: 'Figma',
-    program: 'Figma Startup Program',
-    value: '$1,000',
-    valueSortable: 1000,
-    description: 'Design platform credits for collaborative interface design and prototyping.',
-    requirements: 'Early-stage startups. 50% off for 6 months.',
-    category: 'devtools',
-    dealType: 'credits',
-    applyUrl: 'https://www.figma.com/startups/'
   },
   {
     id: 32,
@@ -474,46 +462,10 @@ const PERKS = [
     requirements: 'Via AWS Activate program.',
     category: 'database',
     dealType: 'credits',
-    applyUrl: 'https://supabase.com/startups'
-  },
-  {
-    id: 39,
-    company: 'PlanetScale',
-    program: 'PlanetScale Startup Program',
-    value: 'Varies',
-    valueSortable: 0,
-    description: 'Credits for serverless MySQL platform with branching and zero-downtime schema changes.',
-    requirements: 'Contact for eligibility details.',
-    category: 'database',
-    dealType: 'other',
-    applyUrl: 'https://planetscale.com/'
+    applyUrl: 'https://supabase.com/solutions/startups'
   },
 
   // === Communication & Support ===
-  {
-    id: 40,
-    company: 'Twilio',
-    program: 'Twilio Startups',
-    value: '$500',
-    valueSortable: 500,
-    description: 'Credits for voice, video, SMS, and messaging APIs to build communication features.',
-    requirements: 'Must have Twilio/SendGrid/Segment account.',
-    category: 'communication',
-    dealType: 'credits',
-    applyUrl: 'https://www.twilio.com/en-us/startups'
-  },
-  {
-    id: 41,
-    company: 'SendGrid',
-    program: 'SendGrid Startup Program',
-    value: '$500',
-    valueSortable: 500,
-    description: 'Credits for transactional and marketing email APIs with deliverability support.',
-    requirements: 'Early-stage. Often bundled via AWS Activate or accelerator perk packs.',
-    category: 'communication',
-    dealType: 'credits',
-    applyUrl: 'https://sendgrid.com/en-us/solutions/sendgrid-for-startups'
-  },
   {
     id: 42,
     company: 'Intercom',
@@ -539,18 +491,6 @@ const PERKS = [
     applyUrl: 'https://www.hubspot.com/startups'
   },
   {
-    id: 44,
-    company: 'Slack',
-    program: 'Slack for Startups',
-    value: 'Up to 85% off',
-    valueSortable: 0,
-    description: 'Discounted access to Slack paid plans with full team collaboration and integrations.',
-    requirements: 'Via accelerator, VC portfolio, or partner programs (e.g. Microsoft Founders Hub).',
-    category: 'communication',
-    dealType: 'discount',
-    applyUrl: 'https://slack.com/solutions/startups'
-  },
-  {
     id: 45,
     company: 'Zendesk',
     program: 'Zendesk for Startups',
@@ -561,18 +501,6 @@ const PERKS = [
     category: 'communication',
     dealType: 'free',
     applyUrl: 'https://www.zendesk.com/startups/'
-  },
-  {
-    id: 46,
-    company: 'Pipedrive',
-    program: 'Pipedrive for Startups',
-    value: '50% off',
-    valueSortable: 0,
-    description: 'Discounted sales CRM with deal pipeline tracking, contacts, and automations.',
-    requirements: 'Early-stage. New Pipedrive customers.',
-    category: 'communication',
-    dealType: 'discount',
-    applyUrl: 'https://www.pipedrive.com/en/startup-deal'
   },
 
   // === Design & Collaboration ===
@@ -636,34 +564,10 @@ const PERKS = [
     requirements: 'US-based LLC/Corp/LP. $75K in US business bank account.',
     category: 'financial',
     dealType: 'other',
-    applyUrl: 'https://ramp.com/partners'
+    applyUrl: 'https://ramp.com/rewards'
   },
 
   // === Other Services ===
-  {
-    id: 53,
-    company: 'Freshworks',
-    program: 'Freshworks for Startups',
-    value: 'Up to $10,000',
-    valueSortable: 10000,
-    description: 'Credits for CRM, marketing automation, and service management suite.',
-    requirements: '<Series B. <30 agents. 90% off if \u22644M raised.',
-    category: 'other',
-    dealType: 'credits',
-    applyUrl: 'https://www.freshworks.com/for-startups/'
-  },
-  {
-    id: 54,
-    company: 'Dropbox',
-    program: 'Dropbox for Startups',
-    value: '40-90% off',
-    valueSortable: 0,
-    description: 'Discounted access to Dropbox, DocSend, and Dropbox Sign for file management.',
-    requirements: 'Via partner programs. 40% off Standard/Advanced.',
-    category: 'other',
-    dealType: 'discount',
-    applyUrl: 'https://www.dropbox.com/startups'
-  },
   {
     id: 55,
     company: 'Zoho',
@@ -712,7 +616,7 @@ const PERKS = [
     requirements: 'Building on Snowflake. Through accelerator ecosystem.',
     category: 'database',
     dealType: 'credits',
-    applyUrl: 'https://www.snowflake.com/en/data-cloud/startups/'
+    applyUrl: 'https://www.snowflake.com/en/why-snowflake/startup-program/'
   },
   {
     id: 59,
@@ -800,18 +704,6 @@ const PERKS = [
     dealType: 'credits',
     applyUrl: 'https://grafana.com/blog/grafana-labs-startup-program/'
   },
-  {
-    id: 66,
-    company: 'Statsig',
-    program: 'Statsig for Startups',
-    value: '$50,000',
-    valueSortable: 50000,
-    description: '1B events and Enterprise access for 12 months for feature flags, experimentation, and analytics.',
-    requirements: 'Founded <5 years. <$50M funding.',
-    category: 'analytics',
-    dealType: 'credits',
-    applyUrl: 'https://www.statsig.com/startups'
-  },
 
   // === Developer Tools (continued) ===
   {
@@ -891,25 +783,13 @@ const PERKS = [
 
   // === Developer Tools (continued) ===
   {
-    id: 73,
-    company: '1Password',
-    program: '1Password for Startups',
-    value: '6 months free',
-    valueSortable: 2000,
-    description: '6 months free on 1Password Business for password management, secure vaults, and team credential sharing.',
-    requirements: 'New accounts only. Via partner programs (Founder Club, Ramp).',
-    category: 'devtools',
-    dealType: 'free',
-    applyUrl: 'https://1password.com/business'
-  },
-  {
     id: 74,
     company: 'Airtable',
     program: 'Airtable for Startups',
-    value: 'Up to $2,000',
-    valueSortable: 2000,
+    value: 'Up to $500',
+    valueSortable: 500,
     description: 'Credits for no-code database and project management platform with 50+ pre-built templates.',
-    requirements: 'Early-stage. <50 employees. New to Airtable credits. Up to $2K via partner programs.',
+    requirements: 'Early-stage. <50 employees. New to Airtable credits. Up to $500 via partner programs.',
     category: 'devtools',
     dealType: 'credits',
     applyUrl: 'https://airtable.com/startups'
@@ -930,18 +810,6 @@ const PERKS = [
   },
 
   // === Communication & Support (continued) ===
-  {
-    id: 76,
-    company: 'Front',
-    program: 'Front for Startups',
-    value: 'Up to $7,200',
-    valueSortable: 7200,
-    description: '6 months free on Growth plan (up to 15 users) with onboarding help and AI credits for customer communications.',
-    requirements: 'New customer. Raised up to $10M. Funding profile or accelerator proof required.',
-    category: 'communication',
-    dealType: 'credits',
-    applyUrl: 'https://front.com/startups'
-  },
   {
     id: 77,
     company: 'Help Scout',
