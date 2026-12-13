@@ -22,7 +22,7 @@ const I18N = (() => {
   const UI = {
     en: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Every startup perk program in one place. Over <strong>$1.5M+</strong> in potential credits across <strong>67 programs</strong>.',
+      siteSubtitle: 'Every startup perk program in one place. Over <strong>$1.5M+</strong> in potential credits across <strong>68 programs</strong>.',
       printMeta: 'startupcredits.dev &middot; Updated February 2026',
       searchPlaceholder: 'Search programs...',
       searchAriaLabel: 'Search startup perk programs',
@@ -45,7 +45,7 @@ const I18N = (() => {
     },
     el: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Κάθε πρόγραμμα παροχών για startups σε ένα μέρος. Πάνω από <strong>$1.5M+</strong> σε πιθανές πιστώσεις σε <strong>67 προγράμματα</strong>.',
+      siteSubtitle: 'Κάθε πρόγραμμα παροχών για startups σε ένα μέρος. Πάνω από <strong>$1.5M+</strong> σε πιθανές πιστώσεις σε <strong>68 προγράμματα</strong>.',
       printMeta: 'startupcredits.dev &middot; Ενημέρωση Φεβρουάριος 2026',
       searchPlaceholder: 'Αναζήτηση προγραμμάτων...',
       searchAriaLabel: 'Αναζήτηση προγραμμάτων startup',
@@ -68,7 +68,7 @@ const I18N = (() => {
     },
     de: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Alle Startup-Förderprogramme an einem Ort. Über <strong>$1,5M+</strong> an potenziellen Credits in <strong>67 Programmen</strong>.',
+      siteSubtitle: 'Alle Startup-Förderprogramme an einem Ort. Über <strong>$1,5M+</strong> an potenziellen Credits in <strong>68 Programmen</strong>.',
       printMeta: 'startupcredits.dev &middot; Aktualisiert Februar 2026',
       searchPlaceholder: 'Programme suchen...',
       searchAriaLabel: 'Startup-Förderprogramme suchen',
@@ -91,7 +91,7 @@ const I18N = (() => {
     },
     fr: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Tous les programmes d\'avantages startup en un seul endroit. Plus de <strong>1,5 M$+</strong> en crédits potentiels répartis sur <strong>67 programmes</strong>.',
+      siteSubtitle: 'Tous les programmes d\'avantages startup en un seul endroit. Plus de <strong>1,5 M$+</strong> en crédits potentiels répartis sur <strong>68 programmes</strong>.',
       printMeta: 'startupcredits.dev &middot; Mis à jour février 2026',
       searchPlaceholder: 'Rechercher des programmes...',
       searchAriaLabel: 'Rechercher des programmes startup',
@@ -114,7 +114,7 @@ const I18N = (() => {
     },
     es: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Todos los programas de beneficios para startups en un solo lugar. Más de <strong>$1.5M+</strong> en créditos potenciales en <strong>67 programas</strong>.',
+      siteSubtitle: 'Todos los programas de beneficios para startups en un solo lugar. Más de <strong>$1.5M+</strong> en créditos potenciales en <strong>68 programas</strong>.',
       printMeta: 'startupcredits.dev &middot; Actualizado febrero 2026',
       searchPlaceholder: 'Buscar programas...',
       searchAriaLabel: 'Buscar programas para startups',
@@ -137,7 +137,7 @@ const I18N = (() => {
     },
     it: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Tutti i programmi di vantaggi per startup in un unico posto. Oltre <strong>$1.5M+</strong> in crediti potenziali su <strong>67 programmi</strong>.',
+      siteSubtitle: 'Tutti i programmi di vantaggi per startup in un unico posto. Oltre <strong>$1.5M+</strong> in crediti potenziali su <strong>68 programmi</strong>.',
       printMeta: 'startupcredits.dev &middot; Aggiornato febbraio 2026',
       searchPlaceholder: 'Cerca programmi...',
       searchAriaLabel: 'Cerca programmi per startup',
@@ -160,7 +160,7 @@ const I18N = (() => {
     },
     pt: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Todos os programas de benefícios para startups num só lugar. Mais de <strong>$1.5M+</strong> em créditos potenciais em <strong>67 programas</strong>.',
+      siteSubtitle: 'Todos os programas de benefícios para startups num só lugar. Mais de <strong>$1.5M+</strong> em créditos potenciais em <strong>68 programas</strong>.',
       printMeta: 'startupcredits.dev &middot; Atualizado fevereiro 2026',
       searchPlaceholder: 'Pesquisar programas...',
       searchAriaLabel: 'Pesquisar programas para startups',
@@ -183,7 +183,7 @@ const I18N = (() => {
     },
     nl: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Alle startup-voordelenprogramma\'s op één plek. Meer dan <strong>$1.5M+</strong> aan potentiële credits verdeeld over <strong>67 programma\'s</strong>.',
+      siteSubtitle: 'Alle startup-voordelenprogramma\'s op één plek. Meer dan <strong>$1.5M+</strong> aan potentiële credits verdeeld over <strong>68 programma\'s</strong>.',
       printMeta: 'startupcredits.dev &middot; Bijgewerkt februari 2026',
       searchPlaceholder: 'Programma\'s zoeken...',
       searchAriaLabel: 'Zoek startup-voordelenprogramma\'s',
@@ -206,7 +206,7 @@ const I18N = (() => {
     },
     da: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Alle startup-fordelsprogrammer samlet ét sted. Over <strong>$1.5M+</strong> i potentielle kreditter fordelt på <strong>67 programmer</strong>.',
+      siteSubtitle: 'Alle startup-fordelsprogrammer samlet ét sted. Over <strong>$1.5M+</strong> i potentielle kreditter fordelt på <strong>68 programmer</strong>.',
       printMeta: 'startupcredits.dev &middot; Opdateret februar 2026',
       searchPlaceholder: 'Søg programmer...',
       searchAriaLabel: 'Søg efter startup-fordelsprogrammer',
@@ -229,7 +229,7 @@ const I18N = (() => {
     },
     sv: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Alla förmånsprogram för startups på ett ställe. Över <strong>$1.5M+</strong> i potentiella krediter fördelat på <strong>67 program</strong>.',
+      siteSubtitle: 'Alla förmånsprogram för startups på ett ställe. Över <strong>$1.5M+</strong> i potentiella krediter fördelat på <strong>68 program</strong>.',
       printMeta: 'startupcredits.dev &middot; Uppdaterad februari 2026',
       searchPlaceholder: 'Sök program...',
       searchAriaLabel: 'Sök efter förmånsprogram för startups',
@@ -252,7 +252,7 @@ const I18N = (() => {
     },
     fi: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Kaikki startup-etuohjelmat yhdessä paikassa. Yli <strong>$1.5M+</strong> potentiaalisia krediittejä <strong>67 ohjelmassa</strong>.',
+      siteSubtitle: 'Kaikki startup-etuohjelmat yhdessä paikassa. Yli <strong>$1.5M+</strong> potentiaalisia krediittejä <strong>68 ohjelmassa</strong>.',
       printMeta: 'startupcredits.dev &middot; Päivitetty helmikuu 2026',
       searchPlaceholder: 'Hae ohjelmia...',
       searchAriaLabel: 'Hae startup-etuohjelmia',
@@ -275,7 +275,7 @@ const I18N = (() => {
     },
     no: {
       siteTitle: 'Startup Credits',
-      siteSubtitle: 'Alle fordelsordninger for oppstartsbedrifter på ett sted. Over <strong>$1.5M+</strong> i potensielle kreditter fordelt på <strong>67 programmer</strong>.',
+      siteSubtitle: 'Alle fordelsordninger for oppstartsbedrifter på ett sted. Over <strong>$1.5M+</strong> i potensielle kreditter fordelt på <strong>68 programmer</strong>.',
       printMeta: 'startupcredits.dev &middot; Oppdatert februar 2026',
       searchPlaceholder: 'Søk programmer...',
       searchAriaLabel: 'Søk etter fordelsordninger for oppstartsbedrifter',
@@ -788,6 +788,11 @@ const I18N = (() => {
         value: 'Bis zu $16.000',
         description: 'Bis zu $16K an AuraDB-Credits mit Experten-Graph-Engineer-Beratung, Co-Marketing und Community-Zugang.',
         requirements: 'Series B oder früher. ≤50 Mitarbeiter. <$3M Umsatz. Produktunternehmen.'
+      },
+      80: {
+        value: 'KI-Abo für 200 USD pro Monat',
+        description: 'Ausgewählte Gründer erhalten ein finanziertes KI-Abo, Zugang zu einem privaten Netzwerk und Hilfe bei Anträgen auf Start-up-Guthaben. Die Anbieter legen die Voraussetzungen fest.',
+        requirements: 'Alle Phasen und Länder. Die Bewerbung ist kostenlos. Für die Teilnahme ist ein separater Vertrag mit einer vorgeschlagenen Beteiligung von 7 % erforderlich.'
       }
     },
     el: {
@@ -1142,6 +1147,11 @@ const I18N = (() => {
         value: 'Έως $16.000',
         description: 'Έως $16K σε πιστώσεις AuraDB με καθοδήγηση ειδικού graph engineer, co-marketing και πρόσβαση κοινότητας.',
         requirements: 'Series B ή νωρίτερα. ≤50 υπάλληλοι. <$3M έσοδα. Εταιρεία προϊόντος.'
+      },
+      80: {
+        value: 'Συνδρομή AI αξίας 200 USD τον μήνα',
+        description: 'Οι ομάδες και οι ιδρυτές που επιλέγονται λαμβάνουν πληρωμένη συνδρομή AI, πρόσβαση σε ιδιωτικό δίκτυο και βοήθεια για αιτήσεις πιστώσεων. Οι πάροχοι ορίζουν τα κριτήρια.',
+        requirements: 'Δωρεάν αίτηση από κάθε χώρα και στάδιο ανάπτυξης. Η συμμετοχή απαιτεί ξεχωριστή συμφωνία με προτεινόμενο ποσοστό 7% στο μετοχικό κεφάλαιο.'
       }
     },
     fr: {
@@ -1496,6 +1506,11 @@ const I18N = (() => {
         value: 'Jusqu\'à $16 000',
         description: 'Jusqu\'à $16K en crédits AuraDB avec accompagnement par un expert graph engineer, co-marketing et accès communautaire.',
         requirements: 'Series B ou avant. ≤50 employés. <$3M de revenus. Société produit (pas agences).'
+      },
+      80: {
+        value: 'Abonnement IA de 200 USD par mois',
+        description: 'Les fondateurs retenus bénéficient d’un abonnement IA financé, d’un réseau privé et d’aide pour demander des crédits. Les fournisseurs fixent les critères d’éligibilité.',
+        requirements: 'Candidature gratuite, tous pays et tous stades. Un accord distinct est requis pour participer. La part du capital proposée est de 7 %.'
       }
     },
     es: {
@@ -1850,6 +1865,11 @@ const I18N = (() => {
         value: 'Hasta $16,000',
         description: 'Hasta $16K en créditos AuraDB con orientación de un experto en graph engineering, co-marketing y acceso a la comunidad.',
         requirements: 'Series B o anterior. ≤50 empleados. <$3M de ingresos. Empresa de producto (no agencias).'
+      },
+      80: {
+        value: 'Suscripción de IA de 200 USD al mes',
+        description: 'Los fundadores seleccionados reciben una suscripción de IA financiada, acceso a una red privada y ayuda para solicitar créditos. Cada proveedor fija sus requisitos.',
+        requirements: 'Solicitud gratuita desde cualquier país y en cualquier etapa. Para participar se requiere un acuerdo aparte con una propuesta del 7 % del capital de la empresa.'
       }
     },
     it: {
@@ -2204,6 +2224,11 @@ const I18N = (() => {
         value: 'Fino a $16.000',
         description: 'Fino a $16K in crediti AuraDB con consulenza di un esperto in graph engineering, co-marketing e accesso alla community.',
         requirements: 'Series B o precedente. ≤50 dipendenti. <$3M di ricavi. Azienda di prodotto (non agenzie).'
+      },
+      80: {
+        value: 'Abbonamento IA da 200 USD al mese',
+        description: 'I fondatori selezionati ricevono un abbonamento IA finanziato, accesso a una rete privata e aiuto per richiedere crediti. I fornitori stabiliscono i requisiti.',
+        requirements: 'Candidatura gratuita da qualsiasi paese e in qualsiasi fase. Per partecipare serve un accordo separato con una proposta di cessione del 7% del capitale.'
       }
     },
     pt: {
@@ -2558,6 +2583,11 @@ const I18N = (() => {
         value: 'Até $16.000',
         description: 'Até $16K em créditos AuraDB com orientação de um especialista em graph engineering, co-marketing e acesso à comunidade.',
         requirements: 'Series B ou anterior. ≤50 colaboradores. <$3M de receitas. Empresa de produto (não agências).'
+      },
+      80: {
+        value: 'Subscrição de IA de 200 USD por mês',
+        description: 'Os fundadores selecionados recebem uma subscrição de IA financiada, acesso a uma rede privada e apoio na candidatura a créditos. Os fornecedores definem os critérios.',
+        requirements: 'Candidatura gratuita em qualquer fase e país. A participação requer um acordo separado com uma proposta de cedência de 7% do capital da empresa.'
       }
     },
     nl: {
@@ -2912,6 +2942,11 @@ const I18N = (() => {
         value: 'Tot $16.000',
         description: 'Tot $16K aan AuraDB-tegoed met begeleiding door een graph-engineer, co-marketing en communitytoegang.',
         requirements: 'Series B of eerder. \u226450 werknemers. <$3M omzet. Productbedrijf (geen bureaus).'
+      },
+      80: {
+        value: 'AI-abonnement van 200 USD per maand',
+        description: 'Geselecteerde oprichters krijgen hun AI-abonnement vergoed, krijgen toegang tot een besloten netwerk en hulp bij het aanvragen van tegoeden. De aanbieders bepalen de voorwaarden.',
+        requirements: 'Gratis aanmelden vanuit elk land en in elke fase. Deelname vereist een aparte overeenkomst met een voorgesteld aandelenbelang van 7%.'
       }
     },
     da: {
@@ -3266,6 +3301,11 @@ const I18N = (() => {
         value: 'Op til $16.000',
         description: 'Op til $16K i AuraDB-kreditter med vejledning fra en grafingeni\u00F8r, co-marketing og f\u00E6llesskabsadgang.',
         requirements: 'Series B eller tidligere. \u226450 medarbejdere. <$3M i oms\u00E6tning. Produktvirksomhed (ikke bureauer).'
+      },
+      80: {
+        value: 'AI-abonnement til 200 USD om måneden',
+        description: 'Udvalgte stiftere får betalt et AI-abonnement, adgang til et privat netværk og hjælp til at søge om kreditter. Udbyderne fastsætter kravene.',
+        requirements: 'Gratis ansøgning fra alle lande og i alle faser. Deltagelse kræver en særskilt aftale med en foreslået ejerandel på 7 %.'
       }
     },
     sv: {
@@ -3620,6 +3660,11 @@ const I18N = (() => {
         value: 'Upp till $16 000',
         description: 'Upp till $16K i AuraDB-krediter med v\u00E4gledning fr\u00E5n grafingeni\u00F6r, sammarknadsf\u00F6ring och communitytillg\u00E5ng.',
         requirements: 'Series B eller tidigare. \u226450 anst\u00E4llda. <$3M i int\u00E4kter. Produktf\u00F6retag (inte byr\u00E5er).'
+      },
+      80: {
+        value: 'AI-abonnemang för 200 USD i månaden',
+        description: 'Utvalda grundare får ett betalt AI-abonnemang, tillgång till ett privat nätverk och hjälp att ansöka om krediter. Leverantörerna bestämmer villkoren.',
+        requirements: 'Kostnadsfri ansökan från alla länder och i alla skeden. För att delta krävs ett separat avtal med en föreslagen ägarandel på 7 %.'
       }
     },
     fi: {
@@ -3974,6 +4019,11 @@ const I18N = (() => {
         value: 'Jopa $16 000',
         description: 'Jopa $16K AuraDB-krediittej\u00E4 graafi-insin\u00F6\u00F6rin ohjauksella, yhteismarkkinointia ja yhteis\u00F6p\u00E4\u00E4sy.',
         requirements: 'Series B tai aiempi. \u226450 ty\u00F6ntekij\u00E4\u00E4. <$3M liikevaihtoa. Tuoteyritys (ei toimistoja).'
+      },
+      80: {
+        value: 'Tekoälytilaus, 200 USD kuukaudessa',
+        description: 'Valituille perustajille maksetaan tekoälytilaus. He saavat pääsyn yksityiseen verkostoon ja tukea käyttöhyvitysten hakemiseen. Palveluntarjoajat määrittävät ehdot.',
+        requirements: 'Haku on maksuton kaikissa maissa ja kehitysvaiheissa. Osallistuminen edellyttää erillistä sopimusta, jossa ehdotetaan 7 %:n omistusosuutta.'
       }
     },
     no: {
@@ -4328,6 +4378,11 @@ const I18N = (() => {
         value: 'Opptil $16 000',
         description: 'Opptil $16K i AuraDB-kreditter med veiledning fra grafingeni\u00F8rekspert, sammarkedsf\u00F8ring og fellesskapstilgang.',
         requirements: 'Series B eller tidligere. \u226450 ansatte. <$3M i omsetning. Produktselskap (ikke byr\u00E5er).'
+      },
+      80: {
+        value: 'KI-abonnement til 200 USD per måned',
+        description: 'Utvalgte gründere får dekket et KI-abonnement, tilgang til et privat nettverk og hjelp til å søke om kreditter. Leverandørene fastsetter vilkårene.',
+        requirements: 'Gratis søknad fra alle land og i alle faser. Deltakelse krever en separat avtale med en foreslått eierandel på 7 %.'
       }
     }
   };

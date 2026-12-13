@@ -1,6 +1,6 @@
 # Startup Credits
 
-> Every startup perk program in one place. Over **$1.5M+** in potential credits across **67 programs**.
+> Every startup perk program in one place. Over **$1.5M+** in potential credits across **68 programs**.
 
 A static, single-page reference site that curates startup credit and perk programs from top cloud, AI, developer tool, and SaaS companies. Browse, filter, and search programs in English, German, French, Spanish, Italian, Portuguese, Dutch, Danish, Swedish, Finnish, Norwegian, or Greek, or download a print-optimized PDF.
 
@@ -8,7 +8,7 @@ A static, single-page reference site that curates startup credit and perk progra
 
 ## Features
 
-- **67 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
+- **68 programs across 9 categories** - Cloud Infrastructure, AI & Machine Learning, Analytics & Monitoring, Developer Tools, Database Services, Communication & Support, Design & Collaboration, Financial & Legal, and Other Services
 - **Real-time search** - Debounced (200ms) full-text search across program names, companies, descriptions, and values
 - **Category filtering** - Filter by any of the 9 categories with pill-style toggle buttons
 - **Multilingual support (EN/DE/FR/ES/IT/PT/NL/DA/SV/FI/NO/GR)** - Full English, German, French, Spanish, Italian, Portuguese, Dutch, Danish, Swedish, Finnish, Norwegian, and Greek translations with flag-based language toggle, `localStorage` persistence, and URL parameter support (e.g., `?lang=no`)
@@ -75,7 +75,7 @@ A self-contained IIFE exposing the global `I18N` object with:
 - `categoryName(catId)` - Returns translated category name
 - `perkField(perkId, field)` - Returns translated perk field (`value`, `description`, `requirements`) for non-English languages; returns `null` for English (falling back to canonical `data.js` values)
 
-The English data in `data.js` serves as the canonical source. German, French, Spanish, Italian, Portuguese, Dutch, Danish, Swedish, Finnish, Norwegian, and Greek translations for all 67 programs are stored in the `PERKS_I18N.de`, `PERKS_I18N.fr`, `PERKS_I18N.es`, `PERKS_I18N.it`, `PERKS_I18N.pt`, `PERKS_I18N.nl`, `PERKS_I18N.da`, `PERKS_I18N.sv`, `PERKS_I18N.fi`, `PERKS_I18N.no`, and `PERKS_I18N.el` maps inside `i18n.js`.
+The English data in `data.js` serves as the canonical source. German, French, Spanish, Italian, Portuguese, Dutch, Danish, Swedish, Finnish, Norwegian, and Greek translations for all 68 programs are stored in the `PERKS_I18N.de`, `PERKS_I18N.fr`, `PERKS_I18N.es`, `PERKS_I18N.it`, `PERKS_I18N.pt`, `PERKS_I18N.nl`, `PERKS_I18N.da`, `PERKS_I18N.sv`, `PERKS_I18N.fi`, `PERKS_I18N.no`, and `PERKS_I18N.el` maps inside `i18n.js`.
 
 ### Application logic (`app.js`)
 
@@ -117,7 +117,7 @@ Loaded via `<link rel="stylesheet" href="css/print.css" media="print">` so it on
 | Category | Programs | Color |
 |----------|----------|-------|
 | Cloud Infrastructure | 13 | `#0071e3` |
-| AI & Machine Learning | 9 | `#9b59b6` |
+| AI & Machine Learning | 10 | `#9b59b6` |
 | Analytics & Monitoring | 8 | `#e67e22` |
 | Developer Tools | 15 | `#1abc9c` |
 | Database Services | 12 | `#27ae60` |
@@ -134,7 +134,7 @@ Loaded via `<link rel="stylesheet" href="css/print.css" media="print">` so it on
 Google Cloud, Cloudflare, Microsoft Azure, IBM, Alibaba Cloud, Akamai, AWS, DigitalOcean, OVHcloud, Tencent Cloud, Scaleway, Oracle, Vercel
 
 ### AI & Machine Learning
-Anthropic, Perplexity, ElevenLabs, OpenAI, NVIDIA, Cohere, RunPod, CoreWeave, AWS Generative AI Accelerator
+Anthropic, Perplexity, ElevenLabs, OpenAI, NVIDIA, Cohere, RunPod, CoreWeave, AWS Generative AI Accelerator, Creditable
 
 ### Analytics & Monitoring
 Datadog, Amplitude, Mixpanel, PostHog, Twilio Segment, Sentry, Grafana Labs, Statsig
@@ -225,7 +225,7 @@ Contributions are welcome and encouraged! Whether you want to add a missing prog
 1. **Add to `js/data.js`** - Append a new object to the `PERKS` array:
    ```javascript
    {
-     id: 80,
+     id: 81,
      company: 'Company Name',
      program: 'Program Name',
      value: 'Up to $X,XXX',
@@ -241,67 +241,67 @@ Contributions are welcome and encouraged! Whether you want to add a missing prog
 2. **Add translations to `js/i18n.js`** - Add entries to `PERKS_I18N.de`, `PERKS_I18N.fr`, `PERKS_I18N.es`, `PERKS_I18N.it`, `PERKS_I18N.pt`, `PERKS_I18N.nl`, `PERKS_I18N.da`, `PERKS_I18N.sv`, `PERKS_I18N.fi`, `PERKS_I18N.no`, and `PERKS_I18N.el`:
    ```javascript
    // German
-   80: {
+   81: {
      value: 'Bis zu $X.XXX',
      description: 'Beschreibung auf Deutsch.',
      requirements: 'Berechtigungsanforderungen.'
    }
    // French
-   80: {
+   81: {
      value: 'Jusqu\'à X XXX $',
      description: 'Description en français.',
      requirements: 'Conditions d\'éligibilité.'
    }
    // Spanish
-   80: {
+   81: {
      value: 'Hasta $X.XXX',
      description: 'Descripción en español.',
      requirements: 'Requisitos de elegibilidad.'
    }
    // Italian
-   80: {
+   81: {
      value: 'Fino a $X.XXX',
      description: 'Descrizione in italiano.',
      requirements: 'Requisiti di idoneità.'
    }
    // Portuguese
-   80: {
+   81: {
      value: 'Até $X.XXX',
      description: 'Descrição em português.',
      requirements: 'Requisitos de elegibilidade.'
    }
    // Dutch
-   80: {
+   81: {
      value: 'Tot $X.XXX',
      description: 'Beschrijving in het Nederlands.',
      requirements: 'Geschiktheidseisen.'
    }
    // Danish
-   80: {
+   81: {
      value: 'Op til $X.XXX',
      description: 'Beskrivelse på dansk.',
      requirements: 'Berettigelseskrav.'
    }
    // Swedish
-   80: {
+   81: {
      value: 'Upp till $X.XXX',
      description: 'Beskrivning på svenska.',
      requirements: 'Behörighetskrav.'
    }
    // Finnish
-   80: {
+   81: {
      value: 'Jopa $X.XXX',
      description: 'Kuvaus suomeksi.',
      requirements: 'Kelpoisuusvaatimukset.'
    }
    // Norwegian
-   80: {
+   81: {
      value: 'Opptil $X.XXX',
      description: 'Beskrivelse på norsk.',
      requirements: 'Kvalifiseringskrav.'
    }
    // Greek
-   80: {
+   81: {
      value: 'Έως $X.XXX',
      description: 'Περιγραφή στα ελληνικά.',
      requirements: 'Απαιτήσεις επιλεξιμότητας.'

@@ -847,5 +847,19 @@ const PERKS = [
     category: 'database',
     dealType: 'credits',
     applyUrl: 'https://neo4j.com/startup-program/'
+  },
+
+  // === AI & Machine Learning (continued) ===
+  {
+    id: 80,
+    company: 'Creditable',
+    program: 'Creditable Builder Program',
+    value: '$200/month AI plan',
+    valueSortable: 200,
+    description: 'Selected builders get a funded AI subscription, a private network and help applying for startup credits. Providers set eligibility.',
+    requirements: 'Any stage or country. Free to apply. Joining requires a separate agreement with a proposed 7% equity stake.',
+    category: 'ai',
+    dealType: 'other',
+    applyUrl: 'https://creditable.vc/apply'
   }
 ];
